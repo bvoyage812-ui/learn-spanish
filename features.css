@@ -158,3 +158,6 @@ section[id]{scroll-margin-top:16px}
 /* Hovering must not look like the green "correct" answer. */
 .answers button:hover:not(.correct):not(.wrong){background:transparent!important;border-color:var(--orange)!important}
 @media(hover:none){.answers button:hover:not(.correct):not(.wrong){border-color:var(--line)!important}}
+
+/* Keep the hero text off the picture at every width above phone size. */
+@media(min-width:581px){.hero-copy{width:57%;padding-right:20px}.hero-visual{width:43%}}
