@@ -843,21 +843,4 @@ $('#paletteBtn').onclick = async () => {
   light = n[0]; dark = false; applyTheme(); await store.set('theme', light); await store.set('dark', false); notify(`Theme: ${n[1]}`);
 };
 (async () => { const t = await store.get('theme', 'classic'); light = LIGHT.some(x => x[0] === t) ? t : 'classic'; dark = await store.get('dark', false); applyTheme(); })();
-
-/* ---------- movable selection highlight (levels + roadmap cards) ---------- */
-(async () => {
-  for (const [sel, key] of [['.level', 'selLevel'], ['.curriculum-card', 'selCourse']]) {
-    const cards = [...document.querySelectorAll(sel)];
-    const locked = c => c.classList.contains('locked');
-    const choose = c => { cards.forEach(x => x.classList.toggle('selected', x === c)); store.set(key, cards.indexOf(c)); };
-    const saved = await store.get(key, -1);
-    if (saved >= 0 && cards[saved] && !locked(cards[saved])) cards.forEach((x, n) => x.classList.toggle('selected', n === saved));
-    document.addEventListener('hola:level', e => choose(cards[e.detail]));
-    cards.forEach(c => {
-      if (sel === '.curriculum-card') c.tabIndex = 0;
-      c.addEventListener('click', () => { if (!locked(c)) choose(c); });
-      c.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === c && !locked(c)) { e.preventDefault(); choose(c); } });
-    });
-  }
-})();
 })();

@@ -1,11 +1,14 @@
-// The course: 3 levels, 4 lessons each. Every lesson has 20 questions to draw from and asks 10 of them
-// each time, so practicing again brings different ones. To change the 10, edit QUESTIONS_PER_LESSON.
+// The course: 6 levels (A1 to C2), 4 lessons each. Every lesson has 15 to 20 questions to draw from and asks
+// 10 of them each time, so practicing again brings different ones. To change the 10, edit QUESTIONS_PER_LESSON.
 // To change a question, edit its line: [big text, question, correct answer, wrong answer, wrong answer].
 // The answers are shuffled when shown, so the correct one always comes first here.
 const LEVELS = [
   { name: 'First steps', code: 'A1', rank: 'Explorer' },
   { name: 'Everyday you', code: 'A2', rank: 'Storyteller' },
-  { name: 'Your world', code: 'B1', rank: 'Adventurer' }
+  { name: 'Your world', code: 'B1', rank: 'Adventurer' },
+  { name: 'Speak your mind', code: 'B2', rank: 'Conversationalist' },
+  { name: 'Shades of meaning', code: 'C1', rank: 'Connoisseur' },
+  { name: 'Like a local', code: 'C2', rank: 'Master' }
 ];
 const LESSONS_PER_LEVEL = 4;
 const QUESTIONS_PER_LESSON = 10;
@@ -279,5 +282,214 @@ const LESSONS = [
     ['Quizás', 'What does “quizás” mean?', 'Maybe', 'Never', 'Of course'],
     ['Tener ganas de', 'What does “Tengo ganas de verte” mean?', 'I’m looking forward to seeing you', 'I’ve won a visit from you', 'I’m tired of seeing you'],
     ['¡Que te vaya bien!', 'When would you say this?', 'When someone is leaving', 'When someone is arriving', 'When someone is ordering food']
+  ] },
+  /* ==================== LEVEL 4 · SPEAK YOUR MIND (B2) ==================== */
+  { title: 'Opinions & debate', about: 'Agree, disagree and back up what you think.', tags: ['Opinions', 'Connectors', 'Subjunctive'], quiz: [
+    ['En mi opinión', 'Which phrase also introduces an opinion?', 'A mi parecer', 'A propósito de', 'A pesar de'],
+    ['Estoy de acuerdo', 'What does “Estoy de acuerdo contigo” mean?', 'I agree with you', 'I remember you', 'I have an appointment with you'],
+    ['No creo que…', 'Complete: “No creo que eso ___ justo.”', 'sea', 'es', 'será'],
+    ['Creo que…', 'Complete: “Creo que ella ___ razón.”', 'tiene', 'tenga', 'tuviera'],
+    ['Sin embargo', 'What does “sin embargo” mean?', 'However', 'Therefore', 'Without delay'],
+    ['Por lo tanto', 'What does “por lo tanto” introduce?', 'A consequence', 'A contrast', 'An example'],
+    ['Aunque', 'What does “aunque” mean?', 'Although', 'Because', 'Until'],
+    ['Por un lado…', 'Which phrase usually follows “Por un lado…”?', 'por otro lado', 'por si acaso', 'por lo menos'],
+    ['Dudo que…', 'Complete: “Dudo que ellos ___ a tiempo.”', 'lleguen', 'llegan', 'llegarán'],
+    ['Es verdad que…', 'Complete: “Es verdad que el tema ___ complicado.”', 'es', 'sea', 'fuera'],
+    ['Tener razón', 'What does “Tienes razón” mean?', 'You’re right', 'You have a reason', 'You’re reasonable'],
+    ['Depende', 'Complete: “Depende ___ la situación.”', 'de', 'en', 'con'],
+    ['Me parece mal que…', 'Complete: “Me parece mal que no nos ___.”', 'escuchen', 'escuchan', 'escucharán'],
+    ['Estar en contra', 'What is the opposite of “estar en contra”?', 'estar a favor', 'estar al lado', 'estar de paso'],
+    ['En resumen', 'When do you say “en resumen”?', 'To sum up', 'To change the subject', 'To give an example']
+  ] },
+  { title: 'What might have been', about: 'Use the perfect tenses and talk about what didn’t happen.', tags: ['Perfect tenses', 'Past subjunctive', 'If clauses'], quiz: [
+    ['He comido', 'What does “Ya he comido” mean?', 'I have already eaten', 'I’m eating now', 'I’m going to eat'],
+    ['Escribir', 'What is the past participle of “escribir”?', 'escrito', 'escribido', 'escribiendo'],
+    ['Hacer', 'Complete: “¿Has ___ la tarea?”', 'hecho', 'hacido', 'haciendo'],
+    ['Había salido', 'What does “Cuando llegué, ella ya había salido” mean?', 'When I arrived, she had already left', 'When I arrived, she was leaving', 'When I arrive, she will have left'],
+    ['Volver', 'Complete: “Todavía no han ___.”', 'vuelto', 'volvido', 'volviendo'],
+    ['Habré terminado', 'What does “Para el lunes habré terminado” mean?', 'I will have finished by Monday', 'I finished on Monday', 'I would finish on Monday'],
+    ['Si tuviera tiempo…', 'Complete: “Si tuviera tiempo, ___ más.”', 'leería', 'leo', 'leí'],
+    ['Si yo ___ tú…', 'Complete: “Si yo ___ tú, no lo haría.”', 'fuera', 'soy', 'era'],
+    ['Si hubiera sabido…', 'What does “Si lo hubiera sabido…” mean?', 'If I had known…', 'If I knew it now…', 'If I find out…'],
+    ['Habría ido', 'Complete: “Si me hubieras invitado, ___ ido.”', 'habría', 'había', 'habré'],
+    ['Ojalá', 'Complete: “Ojalá ___ más dinero ahora.” (but I don’t)', 'tuviera', 'tuve', 'tengo'],
+    ['Quería que…', 'Complete: “Mi madre quería que yo ___ médico.”', 'fuera', 'sea', 'era'],
+    ['Como si', 'Complete: “Habla como si lo ___ todo.”', 'supiera', 'sabe', 'sabrá'],
+    ['Deberías haber…', 'What does “Deberías haberme llamado” mean?', 'You should have called me', 'You must call me', 'You used to call me'],
+    ['Acabar de', 'What does “Acabo de llegar” mean?', 'I have just arrived', 'I’m about to arrive', 'I have stopped arriving']
+  ] },
+  { title: 'Work & the news', about: 'Follow the headlines and talk about your job.', tags: ['Work', 'News', 'Passive'], quiz: [
+    ['La entrevista', 'What is “una entrevista de trabajo”?', 'A job interview', 'A job offer', 'A day off'],
+    ['El sueldo', 'What is “el sueldo”?', 'What you are paid', 'Your boss', 'Your office'],
+    ['Renunciar', 'What does “Renunció a su puesto” mean?', 'He or she quit the job', 'He or she was promoted', 'He or she announced the job'],
+    ['Despedir', 'What does “Lo despidieron” mean?', 'They fired him', 'They hired him', 'They paid him'],
+    ['Se vende', 'A sign says “Se vende”. What does it mean?', 'For sale', 'It’s windy', 'Sold out'],
+    ['Se hablan…', 'Complete: “Aquí se ___ tres idiomas.”', 'hablan', 'habla', 'hablamos'],
+    ['La ley', 'Complete: “La ley fue ___ ayer.”', 'aprobada', 'aprobado', 'aprobando'],
+    ['El titular', 'In a newspaper, what is “el titular”?', 'The headline', 'The weather page', 'The advert'],
+    ['Las elecciones', 'What do people do in “las elecciones”?', 'votar', 'botar', 'brindar'],
+    ['Actualmente', 'What does “actualmente” mean?', 'Currently', 'Actually', 'Finally'],
+    ['Realizar', 'What does “realizar un proyecto” mean?', 'To carry out a project', 'To realize a project is late', 'To cancel a project'],
+    ['La empresa', 'What does “empresa” mean?', 'Company', 'Empress', 'Surprise'],
+    ['El plazo', 'What does “El plazo termina hoy” mean?', 'The deadline is today', 'The square closes today', 'The meeting ends today'],
+    ['Según', 'What does “según el informe” mean?', 'According to the report', 'After the report', 'Despite the report'],
+    ['Aumentar', 'What is the opposite of “aumentar”?', 'disminuir', 'crecer', 'añadir']
+  ] },
+  { title: 'Everyday idioms', about: 'Understand expressions that don’t mean what they say.', tags: ['Idioms', 'Por & para', 'False friends'], quiz: [
+    ['Pan comido', 'What does “Es pan comido” mean?', 'It’s very easy', 'It’s stale', 'It’s lunchtime'],
+    ['Tomar el pelo', 'What does “¿Me estás tomando el pelo?” mean?', 'Are you pulling my leg?', 'Are you cutting my hair?', 'Are you ignoring me?'],
+    ['Costar un ojo', 'What does “Cuesta un ojo de la cara” mean?', 'It’s very expensive', 'It’s painful', 'It’s hard to see'],
+    ['Meter la pata', 'You “metiste la pata”. What happened?', 'You put your foot in it', 'You hurt your leg', 'You arrived first'],
+    ['En las nubes', 'Someone who “está en las nubes” is…', 'daydreaming', 'on a plane', 'furious'],
+    ['Echar de menos', 'What does “Te echo de menos” mean?', 'I miss you', 'I owe you less', 'I’m throwing you out'],
+    ['Llover a cántaros', 'What does “Llueve a cántaros” mean?', 'It’s pouring', 'It’s drizzling', 'It has stopped raining'],
+    ['Dar igual', 'What does “Me da igual” mean?', 'I don’t mind either way', 'Give me the same', 'We are equal'],
+    ['Por / Para', 'Complete: “Este regalo es ___ ti.”', 'para', 'por', 'de'],
+    ['Por / Para', 'Complete: “Gracias ___ tu ayuda.”', 'por', 'para', 'a'],
+    ['Por si acaso', 'What does “por si acaso” mean?', 'Just in case', 'By accident', 'In that case'],
+    ['Embarazada', 'What does “Está embarazada” mean?', 'She is pregnant', 'She is embarrassed', 'She is busy'],
+    ['Constipado', 'In Spain, someone who is “constipado” has…', 'a cold', 'a stomach ache', 'a broken arm'],
+    ['Hacer caso', 'What does “No me hace caso” mean?', 'He or she ignores me', 'He or she won’t marry me', 'He or she doesn’t know me'],
+    ['Darse cuenta', 'What does “Me di cuenta” mean?', 'I realized', 'I paid the bill', 'I counted']
+  ] },
+
+  /* ==================== LEVEL 5 · SHADES OF MEANING (C1) ==================== */
+  { title: 'Connecting ideas', about: 'Link complex ideas smoothly and precisely.', tags: ['Connectors', 'Structure', 'Relatives'], quiz: [
+    ['No obstante', 'Which is closest in meaning to “no obstante”?', 'sin embargo', 'por consiguiente', 'es decir'],
+    ['Por consiguiente', 'What does “por consiguiente” introduce?', 'A result', 'A condition', 'A doubt'],
+    ['Es decir', 'When do you say “es decir”?', 'To rephrase something', 'To disagree politely', 'To end a letter'],
+    ['A medida que', 'What does “a medida que pasa el tiempo” mean?', 'As time goes by', 'Before time runs out', 'At a set time'],
+    ['Siempre que', 'In “Iré siempre que me invites”, “siempre que” means…', 'provided that', 'even though', 'ever since'],
+    ['A no ser que', 'Complete: “Saldremos, a no ser que ___.”', 'llueva', 'llueve', 'lloverá'],
+    ['Con tal de que', 'Complete: “Te lo presto con tal de que lo ___.”', 'devuelvas', 'devuelves', 'devolverás'],
+    ['Dado que', 'What does “dado que” mean?', 'Given that', 'Unless', 'So that'],
+    ['Cuyo', 'Complete: “El autor ___ novelas leí vive aquí.”', 'cuyas', 'cuyo', 'cuyos'],
+    ['Lo cual', 'Complete: “Llegó tarde, ___ me molestó.”', 'lo cual', 'el cual', 'cual'],
+    ['En cuanto a', 'What does “en cuanto a tu pregunta” mean?', 'As for your question', 'As soon as you ask', 'Despite your question'],
+    ['En cuanto', 'In “Llámame en cuanto llegues”, “en cuanto” means…', 'as soon as', 'in case', 'as much as'],
+    ['Pese a', 'Which is closest in meaning to “pese a”?', 'a pesar de', 'gracias a', 'debido a'],
+    ['Sino', 'Complete: “No es caro, ___ barato.”', 'sino', 'pero', 'si no'],
+    ['Asimismo', 'What does “asimismo” add?', 'One more similar point', 'An exception', 'A contradiction']
+  ] },
+  { title: 'The subtle subjunctive', about: 'Choose the mood that says exactly what you mean.', tags: ['Subjunctive', 'Mood', 'Sequence of tenses'], quiz: [
+    ['Busco un…', 'You’re not sure such a person exists: “Busco a alguien que ___ japonés.”', 'hable', 'habla', 'hablaba'],
+    ['Conozco a…', 'Complete: “Conozco a alguien que ___ japonés.”', 'habla', 'hable', 'hablara'],
+    ['No hay nadie', 'Complete: “No hay nadie que lo ___.”', 'sepa', 'sabe', 'sabrá'],
+    ['Cuando', 'Complete: “Cuando ___ a casa, te llamaré.”', 'llegue', 'llego', 'llegaré'],
+    ['Cuando', 'Complete: “Cuando ___ a casa, siempre ceno.”', 'llego', 'llegue', 'llegara'],
+    ['Aunque llueva', 'What does “Iré aunque llueva” mean?', 'I’ll go even if it rains', 'I’ll go because it’s raining', 'I went although it rained'],
+    ['Para que', 'Complete: “Te lo explico para que lo ___.”', 'entiendas', 'entiendes', 'entender'],
+    ['Sin que', 'Complete: “Salió sin que nadie lo ___.”', 'viera', 'vio', 'veía'],
+    ['Antes de que', 'Complete: “Vámonos antes de que ___ tarde.”', 'sea', 'es', 'será'],
+    ['Me alegró que…', 'Complete: “Me alegró que ___ a mi fiesta.”', 'vinieras', 'vienes', 'viniste'],
+    ['Por más que', 'What does “por más que lo intente” mean?', 'No matter how hard I try', 'The more I try, the better', 'Because I try so much'],
+    ['Quienquiera', 'Complete: “Quienquiera que ___, no abras.”', 'sea', 'es', 'era'],
+    ['Es una lástima', 'Complete: “Es una lástima que no ___ venido ayer.”', 'hayas', 'has', 'habrás'],
+    ['De haber…', '“De haberlo sabido, no voy” is an informal way to say…', 'Si lo hubiera sabido, no habría ido', 'Cuando lo supe, no fui', 'Aunque lo sé, no voy'],
+    ['Que yo sepa', 'What does “que yo sepa” mean?', 'As far as I know', 'Let me know', 'I knew it']
+  ] },
+  { title: 'Formal Spanish', about: 'Write emails, give presentations and stay diplomatic.', tags: ['Formal', 'Emails', 'Register'], quiz: [
+    ['Estimada señora', 'Where would you use “Estimada señora Ruiz:”?', 'At the start of a formal letter', 'In a text to a friend', 'At the end of an email'],
+    ['Atentamente', 'What does “Atentamente” do in a letter?', 'Closes it formally', 'Opens it warmly', 'Marks it as urgent'],
+    ['Adjunto', 'What does “Adjunto el informe” mean?', 'I’m attaching the report', 'I’m correcting the report', 'I’m waiting for the report'],
+    ['Solicitar', 'Which verb is a formal way to say “pedir”?', 'solicitar', 'soltar', 'saludar'],
+    ['Le agradecería…', 'Complete: “Le agradecería que me ___ una respuesta.”', 'enviara', 'envía', 'enviará'],
+    ['Quedo a la espera', 'What does “Quedo a la espera de su respuesta” mean?', 'I look forward to your reply', 'I’m tired of waiting', 'I’m late with my reply'],
+    ['En relación con', 'What does “En relación con su solicitud” mean?', 'Regarding your request', 'Against your request', 'Before your request'],
+    ['Lamentamos', 'What does “Lamentamos informarle que…” announce?', 'Bad news', 'Good news', 'An invitation'],
+    ['Llevar a cabo', 'Which is closest to “llevar a cabo”?', 'realizar', 'cancelar', 'transportar'],
+    ['Plantear', 'What does “plantear una duda” mean?', 'To raise a question', 'To plant a seed', 'To settle a doubt'],
+    ['Cabe destacar', 'What does “Cabe destacar que…” mean?', 'It’s worth noting that…', 'There is no room for…', 'It’s hard to say if…'],
+    ['A continuación', 'What does “a continuación” mean in a presentation?', 'Next', 'Previously', 'Endlessly'],
+    ['Reunirse', 'Choose the more formal invitation.', '¿Le vendría bien reunirnos el martes?', '¿Nos vemos el martes o qué?', 'Vente el martes, anda.'],
+    ['Plazo', 'What does “a largo plazo” mean?', 'In the long term', 'In a large square', 'After a long delay'],
+    ['Ser tajante', 'Someone who is “tajante” in a meeting is…', 'blunt and categorical', 'shy and quiet', 'late and distracted']
+  ] },
+  { title: 'Small changes, big nuance', about: 'Tell apart words that look alike but say different things.', tags: ['Verbs of change', 'Ser & estar', 'Nuance'], quiz: [
+    ['Ponerse', 'Complete: “Al oír la noticia, se ___ triste.” (a passing mood)', 'puso', 'hizo', 'convirtió'],
+    ['Hacerse', 'Complete: “Con los años, se ___ abogada.” (through effort)', 'hizo', 'puso', 'quedó'],
+    ['Volverse', '“Se volvió muy desconfiado” describes…', 'a change of character', 'a trip back home', 'a brief feeling'],
+    ['Quedarse', 'Complete: “Tras el accidente, se ___ ciego.”', 'quedó', 'puso', 'hizo'],
+    ['Listo', '“Ser listo” is to be clever. What is “estar listo”?', 'To be ready', 'To be on a list', 'To be tired'],
+    ['Aburrido', 'What does “Mi primo es aburrido” mean?', 'My cousin is boring', 'My cousin is bored', 'My cousin is a donkey'],
+    ['Rico', 'What does “Este pastel está rico” mean?', 'This cake is delicious', 'This cake is expensive', 'This cake is wealthy'],
+    ['Saber / Conocer', 'Complete: “No ___ a tu hermana.”', 'conozco', 'sé', 'sepa'],
+    ['Supe', 'What does “Ayer supe la verdad” mean?', 'I found out the truth yesterday', 'I told the truth yesterday', 'I had always known the truth'],
+    ['No quiso', 'What does “No quiso ayudar” suggest?', 'He or she refused to help', 'He or she couldn’t help', 'He or she forgot to help'],
+    ['El / La capital', 'What is “el capital” (not “la capital”)?', 'Money to invest', 'The main city', 'A big letter'],
+    ['Pedir / Preguntar', 'Complete: “Me ___ si tenía hambre.”', 'preguntó', 'pidió', 'rogó'],
+    ['Un gran hombre', 'What does “un gran hombre” mean?', 'A great man', 'A large man', 'An old man'],
+    ['Un viejo amigo', 'What does “un viejo amigo” mean?', 'A long-time friend', 'An elderly friend', 'A former friend'],
+    ['Se me cayó', 'Why say “Se me cayó el vaso” instead of “Tiré el vaso”?', 'To show it was an accident', 'To show it was on purpose', 'To show it was someone else’s']
+  ] },
+
+  /* ==================== LEVEL 6 · LIKE A LOCAL (C2) ==================== */
+  { title: 'Sayings & proverbs', about: 'Finish the sayings people quote without thinking.', tags: ['Proverbs', 'Culture', 'Wisdom'], quiz: [
+    ['Más vale tarde…', 'How does this saying end?', 'que nunca', 'que pronto', 'que mañana'],
+    ['Al mal tiempo…', 'How does this saying end?', 'buena cara', 'mala cara', 'un paraguas'],
+    ['En boca cerrada…', 'How does this saying end?', 'no entran moscas', 'no hay dientes', 'no sale el sol'],
+    ['A quien madruga…', 'How does this saying end?', 'Dios lo ayuda', 'el sol lo quema', 'nadie lo ve'],
+    ['Ojos que no ven…', 'How does this saying end?', 'corazón que no siente', 'manos que no tocan', 'boca que no habla'],
+    ['Más vale pájaro…', '“Más vale pájaro en mano que ciento volando” advises you to…', 'keep what is certain', 'set birds free', 'take big risks'],
+    ['Camarón…', '“Camarón que se duerme se lo lleva la corriente” warns you to…', 'stay alert', 'avoid seafood', 'learn to swim'],
+    ['No hay mal…', 'How does this saying end?', 'que por bien no venga', 'que dure un día', 'que tenga nombre'],
+    ['Dime con quién andas…', 'How does this saying end?', 'y te diré quién eres', 'y te diré adónde vas', 'y te diré qué hora es'],
+    ['Perro que ladra…', 'How does this saying end?', 'no muerde', 'no come', 'no duerme'],
+    ['A lo hecho, pecho', 'What does this saying tell you to do?', 'Face what you have done', 'Exercise more', 'Hide your mistakes'],
+    ['El que mucho abarca…', 'How does this saying end?', 'poco aprieta', 'todo lo tiene', 'nunca pierde'],
+    ['De tal palo…', 'How does this saying end?', 'tal astilla', 'tal árbol', 'tal hoja'],
+    ['Cría cuervos', '“Cría cuervos y te sacarán los ojos” is about…', 'ingratitude', 'bird keeping', 'poor eyesight'],
+    ['Agua que no has de beber', 'How does this saying end?', 'déjala correr', 'dásela al perro', 'guárdala bien']
+  ] },
+  { title: 'Jokes & double meanings', about: 'Get the joke, the irony and the wordplay.', tags: ['Humor', 'Wordplay', 'Irony'], quiz: [
+    ['¿Qué hace una abeja…', 'Joke: “¿Qué hace una abeja en el gimnasio?” What is the answer?', '¡Zum-ba!', '¡Miel-da!', '¡Vue-la!'],
+    ['Nada', 'Joke: “¿Qué hace un pez? ¡Nada!” Why is it funny?', '“Nada” means both “nothing” and “swims”', '“Pez” means both “fish” and “lazy”', '“Hace” means both “does” and “eats”'],
+    ['Banco', '“Te espero en el banco” is ambiguous because “banco” is…', 'a bank or a bench', 'a boat or a bank', 'a beach or a bench'],
+    ['¡Qué puntual!', 'Your friend is an hour late and you say “¡Qué puntual!” You are being…', 'ironic', 'grateful', 'formal'],
+    ['Chiste', 'What does it mean to “contar un chiste”?', 'To tell a joke', 'To count to ten', 'To share gossip'],
+    ['No pillarlo', 'In Spain, “No lo pillo” after a joke means…', 'I don’t get it', 'I don’t like it', 'I’ve heard it before'],
+    ['Me parto', 'In Spain, what does “¡Me parto!” mean?', 'That’s hilarious!', 'I’m leaving!', 'I broke it!'],
+    ['Llama', '“La llama llama a la llama” needs “llama” to mean…', 'an animal and “calls”', 'rain and “arrives”', 'a key and “opens”'],
+    ['Sobre', '“El sobre está sobre la mesa.” The first “sobre” is…', 'an envelope', 'a salt shaker', 'a tablecloth'],
+    ['Tener gracia', 'What does “No tiene gracia” mean?', 'It isn’t funny', 'It isn’t free', 'It isn’t polite'],
+    ['Chiste malo', '“¡Qué chiste más malo!” with a smile usually means the joke is…', 'corny', 'cruel', 'secret'],
+    ['Vino', '“Vino con vino” can mean that someone…', 'came with wine', 'saw the wine', 'sold their wine'],
+    ['Sí, claro', 'Said slowly with raised eyebrows, “Sí, claro…” means…', 'Yeah, right', 'Yes, it’s bright', 'Yes, speak clearly'],
+    ['Humor negro', 'What is “humor negro”?', 'Dark humor', 'A bad mood', 'Smoke'],
+    ['Trabalenguas', '“Tres tristes tigres tragaban trigo” is…', 'a tongue twister', 'a lullaby', 'a weather report']
+  ] },
+  { title: 'Spanish around the world', about: 'Recognize how Spanish changes from country to country.', tags: ['Regional', 'Vos', 'Slang'], quiz: [
+    ['Vos tenés', 'Where would you most expect to hear “vos tenés”?', 'Argentina', 'Spain', 'Cuba'],
+    ['Vosotros', 'Where is “vosotros” used in everyday speech?', 'Spain', 'Mexico', 'Colombia'],
+    ['Ordenador', 'What do Latin Americans usually call “un ordenador”?', 'una computadora', 'una licuadora', 'una carpeta'],
+    ['Guagua', 'In Cuba and the Canary Islands, “la guagua” is…', 'the bus', 'the baby', 'the dog'],
+    ['Guagua', 'In Chile, “una guagua” is…', 'a baby', 'a bus', 'a boat'],
+    ['¡Órale!', 'Which country is “¡Órale!” most associated with?', 'Mexico', 'Uruguay', 'Spain'],
+    ['Chévere', 'In Colombia and Venezuela, “chévere” means…', 'great', 'cheap', 'far away'],
+    ['Che', 'Someone who says “¡Che!” to get your attention is probably from…', 'Argentina', 'Mexico', 'Peru'],
+    ['Pibe', 'In Argentina, “un pibe” is…', 'a kid', 'a pipe', 'a police officer'],
+    ['Zumo', 'What do most Latin Americans say instead of “zumo”?', 'jugo', 'sopa', 'salsa'],
+    ['Ahorita', 'In Mexico, “ahorita” can mean…', 'right now or some time later', 'only yesterday', 'never again'],
+    ['Vale', 'In Spain, “vale” is used like…', 'OK', 'sorry', 'cheers'],
+    ['Seseo', 'With “seseo”, which two words sound the same?', 'casa and caza', 'pero and perro', 'pena and peña'],
+    ['Palta', 'In Chile, Argentina and Peru, “palta” is…', 'avocado', 'potato', 'money'],
+    ['Pololo', 'In Chile, your “pololo” is your…', 'boyfriend', 'cousin', 'raincoat']
+  ] },
+  { title: 'Style & rare words', about: 'Enjoy literary, elegant and unusual Spanish.', tags: ['Literary', 'Rich vocabulary', 'Style'], quiz: [
+    ['Efímero', 'Something “efímero”…', 'lasts a very short time', 'is very expensive', 'is hard to find'],
+    ['Madrugada', 'When is “la madrugada”?', 'The hours before dawn', 'Midday', 'Early evening'],
+    ['Sobremesa', 'What is “la sobremesa”?', 'Chatting at the table after a meal', 'A tablecloth', 'A second dessert'],
+    ['Hubo llegado', '“Apenas hubo llegado, se marchó.” Where do you mostly find “hubo llegado”?', 'In literary writing', 'In text messages', 'In children’s speech'],
+    ['Otrora', 'What does the literary word “otrora” mean?', 'Formerly', 'Again', 'Elsewhere'],
+    ['Soslayar', 'What does “soslayar un problema” mean?', 'To sidestep a problem', 'To solve a problem', 'To cause a problem'],
+    ['Inefable', 'Something “inefable”…', 'can’t be put into words', 'can’t fail', 'can’t be eaten'],
+    ['Haz / Has', 'Which sentence is spelled correctly?', 'Haz lo que has prometido.', 'Has lo que haz prometido.', 'Haz lo que haz prometido.'],
+    ['Metáfora', '“Tus ojos son dos luceros” is an example of…', 'a metaphor', 'a question', 'an insult'],
+    ['Fuere', '“Sea como fuere” means…', 'be that as it may', 'as it was before', 'wherever it is'],
+    ['Escueto', 'An “escueta” reply is…', 'brief and plain', 'long and friendly', 'rude and loud'],
+    ['Acaso', '“¿Acaso no lo sabías?” suggests the speaker is…', 'surprised or challenging', 'giving directions', 'saying thank you'],
+    ['Quijote', '“En un lugar de la Mancha…” opens a novel by…', 'Cervantes', 'García Márquez', 'Lorca'],
+    ['Realismo mágico', 'Which novel is famous for “realismo mágico”?', 'Cien años de soledad', 'Don Quijote', 'La Celestina'],
+    ['Desvelar', '“El café me desveló” means the coffee…', 'kept me awake', 'burned me', 'calmed me']
   ] }
 ];

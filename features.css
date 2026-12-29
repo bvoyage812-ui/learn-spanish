@@ -161,3 +161,16 @@ section[id]{scroll-margin-top:16px}
 
 /* Keep the hero text off the picture at every width above phone size. */
 @media(min-width:581px){.hero-copy{width:57%;padding-right:20px}.hero-visual{width:43%}}
+
+/* ===== Six levels and the level picker ===== */
+.green-art{color:#3f6a4c;background:#c3dcb9}.purple-art{color:#55478f;background:#d3cbee}.sand-art{color:#7d5a1c;background:#f0dca4}
+.green-art,.sand-art{line-height:.95;text-align:center}
+.level-picker{margin:0 0 20px}.level-picker p{margin:0 0 10px;font-size:14px;font-weight:700}
+.picker-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.picker-row button{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:11px 12px;text-align:left;color:var(--ink);font-family:"DM Sans";cursor:pointer;display:grid;gap:3px;align-content:start}
+.picker-row b{font-size:15px}.picker-row small{font-size:12px;line-height:1.3;color:var(--muted)}
+.picker-row button:hover{border-color:var(--orange)}
+.picker-row button[aria-pressed=true]{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
+.picker-row button[aria-pressed=true] b{color:#c85c3a}[data-theme] .picker-row button[aria-pressed=true] b{color:var(--orange)}
+@media(max-width:1100px){.picker-row{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:580px){.picker-row{grid-template-columns:repeat(2,1fr);gap:8px}}
