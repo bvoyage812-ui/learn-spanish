@@ -1,4 +1,5 @@
-// The course: 3 levels, 4 lessons each, 20 questions per lesson.
+// The course: 3 levels, 4 lessons each. Every lesson has 20 questions to draw from and asks 10 of them
+// each time, so practicing again brings different ones. To change the 10, edit QUESTIONS_PER_LESSON.
 // To change a question, edit its line: [big text, question, correct answer, wrong answer, wrong answer].
 // The answers are shuffled when shown, so the correct one always comes first here.
 const LEVELS = [
@@ -7,6 +8,7 @@ const LEVELS = [
   { name: 'Your world', code: 'B1', rank: 'Adventurer' }
 ];
 const LESSONS_PER_LEVEL = 4;
+const QUESTIONS_PER_LESSON = 10;
 
 const LESSONS = [
   /* ==================== LEVEL 1 · FIRST STEPS ==================== */

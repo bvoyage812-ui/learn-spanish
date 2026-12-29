@@ -1,6 +1,6 @@
 const modal = document.querySelector('#lessonModal'), toast = document.querySelector('#toast');
 const TOTAL = LESSONS.length;                       // lessons and levels live in lessons.js
-let done = loadDone(), step = 0, score = 0, timer, lesson = 0, practiceReplay = false;
+let done = loadDone(), step = 0, score = 0, timer, lesson = 0, practiceReplay = false, quiz = [];
 
 // How many lessons are finished, in order. Older versions of the site saved a
 // starting value of 4 before anyone had done a lesson, so a saved 4 counts as 0 once.
@@ -15,6 +15,12 @@ function loadDone() {
 const levelOf = n => Math.floor(n / LESSONS_PER_LEVEL);
 const currentLevel = () => Math.min(levelOf(done), LEVELS.length - 1);
 const shuffled = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Pick this round's questions: one at random from each stretch of the lesson, so every topic still comes up.
+function pickQuestions(all) {
+  const count = Math.min(QUESTIONS_PER_LESSON, all.length), size = all.length / count;
+  return Array.from({ length: count }, (_, i) => { const from = Math.floor(i * size), to = Math.floor((i + 1) * size); return all[from + Math.floor(Math.random() * (to - from))]; });
+}
 
 function notify(message) { toast.textContent = message; toast.classList.add('show'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('show'), 2600); }
 function saveDone() {
@@ -62,7 +68,7 @@ function renderPath() {
   text('#nextEyebrow', finished ? 'ALL LESSONS DONE · PRACTICE ANY TIME' : `NEXT UP · LEVEL ${now + 1}`);
   text('#nextTitle', finished ? '¡Lo lograste!' : next.title);
   text('#nextAbout', finished ? 'You finished the whole course. Pick any lesson above to practice it again.' : next.about);
-  document.querySelector('#nextTags').innerHTML = [...next.tags, `${next.quiz.length} questions`].map(tag => `<span>${tag}</span>`).join('');
+  document.querySelector('#nextTags').innerHTML = [...next.tags, `${Math.min(QUESTIONS_PER_LESSON, next.quiz.length)} questions`].map(tag => `<span>${tag}</span>`).join('');
   text('#lessonNo', finished ? `${TOTAL} of ${TOTAL} lessons done` : `Lesson ${done + 1} of ${TOTAL}`);
   document.querySelector('#miniBar').style.width = done / TOTAL * 100 + '%';
   document.querySelector('#startLabel').textContent = finished ? 'Practice again' : 'Start lesson';
@@ -70,7 +76,7 @@ function renderPath() {
 }
 
 function render() {
-  const quiz = LESSONS[lesson].quiz, [symbol, question, correct] = quiz[step];
+  const [symbol, question, correct] = quiz[step];
   document.querySelector('#lessonStep').textContent = `${practiceReplay ? 'PRACTICE · ' : ''}LESSON ${lesson + 1} · QUESTION ${step + 1} OF ${quiz.length}`;
   document.querySelector('#lessonBar').style.width = step / quiz.length * 100 + '%';
   document.querySelector('#lessonSymbol').textContent = symbol;
@@ -94,7 +100,7 @@ function answer(button, correct) {
 let opener = null;
 function openLesson(n) {
   if (n > done) { notify('Finish the lessons before this one to unlock it.'); return; }
-  lesson = Math.min(n, TOTAL - 1); practiceReplay = lesson < done; step = 0; score = 0; opener = document.activeElement;
+  lesson = Math.min(n, TOTAL - 1); practiceReplay = lesson < done; quiz = pickQuestions(LESSONS[lesson].quiz); step = 0; score = 0; opener = document.activeElement;
   render(); modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
   document.querySelector('.modal-card').scrollTop = 0; document.querySelector('#closeModal').focus();
 }
@@ -106,7 +112,7 @@ function openLevel(index) {
 }
 function closeLesson() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); if (opener && opener.isConnected) opener.focus({ preventScroll: true }); }
 function finishLesson() {
-  const total = LESSONS[lesson].quiz.length, result = `You got ${score} of ${total}.`, before = currentLevel();
+  const total = quiz.length, result = `You got ${score} of ${total}.`, before = currentLevel();
   if (!practiceReplay) { done = Math.min(done + 1, TOTAL); saveDone(); }
   closeLesson();
   if (window.touchStreak) touchStreak();
@@ -121,7 +127,7 @@ document.querySelector('#continueBtn').onclick = continueCourse;
 document.querySelector('#startLesson').onclick = continueCourse;
 document.querySelector('#closeModal').onclick = closeLesson;
 modal.onclick = event => { if (event.target === modal) closeLesson(); };
-document.querySelector('#nextQuestion').onclick = () => { if (++step < LESSONS[lesson].quiz.length) { render(); document.querySelector('#answers button').focus({ preventScroll: true }); } else finishLesson(); };
+document.querySelector('#nextQuestion').onclick = () => { if (++step < quiz.length) { render(); document.querySelector('#answers button').focus({ preventScroll: true }); } else finishLesson(); };
 
 document.querySelectorAll('.level').forEach((card, index) => { card.onclick = event => { if (!event.target.closest('.lesson-list')) openLevel(index); }; });
 document.querySelectorAll('.nav-link').forEach(link => link.onclick = () => { document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active')); link.classList.add('active'); closeMenu(); });
