@@ -174,3 +174,8 @@ section[id]{scroll-margin-top:16px}
 .picker-row button[aria-pressed=true] b{color:#c85c3a}[data-theme] .picker-row button[aria-pressed=true] b{color:var(--orange)}
 @media(max-width:1100px){.picker-row{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:580px){.picker-row{grid-template-columns:repeat(2,1fr);gap:8px}}
+
+/* The full lesson list opens from this button. */
+.lesson-list .list-toggle{border-color:transparent;text-align:center;color:#c85c3a;text-decoration:underline;padding:8px}
+[data-theme] .lesson-list .list-toggle{color:var(--orange)}
+.levels-grid{align-items:start}

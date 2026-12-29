@@ -12,7 +12,7 @@ function loadProgress() {
     if (Array.isArray(saved)) return clean(saved);
     const total = localStorage.getItem('hola:lessons'), oldest = Number(localStorage.getItem('holaCompleted')) || 0;
     const count = total !== null ? Number(total) || 0 : oldest === 4 ? 0 : oldest;
-    return clean(LEVELS.map((_, i) => count - i * LESSONS_PER_LEVEL));
+    return clean(LEVELS.map((_, i) => Math.min(4, count - i * 4))) /* levels had 4 lessons then */;
   } catch { return LEVELS.map(() => 0); }
 }
 // The level the learner picked. Without one, the first level that isn't finished.
@@ -29,7 +29,12 @@ const nextIn = i => i * LESSONS_PER_LEVEL + progress[i] % LESSONS_PER_LEVEL;
 const shuffled = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // Pick this round's questions: one at random from each stretch of the lesson, so every topic still comes up.
-function pickQuestions(all) {
+// Word lessons are made on the spot: 10 different words, asked in either direction.
+function pickQuestions({ quiz: all, words }) {
+  if (words) return shuffled(words).slice(0, QUESTIONS_PER_LESSON).map(pair => {
+    const [es, en] = pair, others = shuffled(words.filter(other => other !== pair)).slice(0, 2);
+    return Math.random() < .5 ? [es, `What does “${es}” mean?`, en, ...others.map(o => o[1])] : [en, `How do you say “${en}” in Spanish?`, es, ...others.map(o => o[0])];
+  });
   const count = Math.min(QUESTIONS_PER_LESSON, all.length), size = all.length / count;
   return Array.from({ length: count }, (_, i) => { const from = Math.floor(i * size), to = Math.floor((i + 1) * size); return all[from + Math.floor(Math.random() * (to - from))]; });
 }
@@ -41,6 +46,7 @@ function saveProgress() {
 }
 function setLevel(index) { level = index; saveProgress(); }
 
+const LIST_SIZE = 4, openLists = new Set(); // which level cards show their whole lesson list
 // Draw everything that depends on progress: level cards, lesson lists, roadmap and the "next up" panel.
 function renderPath() {
   const done = doneCount(), complete = progress[level] === LESSONS_PER_LEVEL, n = nextIn(level), next = LESSONS[n];
@@ -61,7 +67,10 @@ function renderPath() {
     card.querySelector('.level-count').textContent = `${count} of ${LESSONS_PER_LEVEL} lessons`;
     card.querySelector('.level-state').textContent = complete ? 'Complete' : Math.round(count / LESSONS_PER_LEVEL * 100) + '%';
     const list = card.querySelector('.lesson-list'); list.innerHTML = '';
-    LESSONS.slice(first, first + LESSONS_PER_LEVEL).forEach((item, i) => {
+    // Show the 4 lessons around the next one; a button opens the whole list.
+    const all = openLists.has(index), from = all ? 0 : Math.max(0, Math.min(count - 1, LESSONS_PER_LEVEL - LIST_SIZE));
+    LESSONS.slice(first + from, first + (all ? LESSONS_PER_LEVEL : from + LIST_SIZE)).forEach((item, k) => {
+      const i = from + k;
       const n = first + i, button = document.createElement('button'), finished = isDone(n), open = isOpen(n);
       button.type = 'button'; button.disabled = !open;
       button.className = finished ? 'is-done' : open ? 'is-next' : '';
@@ -70,6 +79,11 @@ function renderPath() {
       button.onclick = () => openLesson(n);
       list.append(button);
     });
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'list-toggle'; more.setAttribute('aria-expanded', all);
+    more.textContent = all ? 'Show fewer' : `See all ${LESSONS_PER_LEVEL} lessons`;
+    more.onclick = () => { all ? openLists.delete(index) : openLists.add(index); renderPath(); document.querySelectorAll('.list-toggle')[index].focus({ preventScroll: all ? false : true }); };
+    list.append(more);
   });
 
   document.querySelectorAll('.curriculum-card').forEach((card, index) => {
@@ -83,7 +97,7 @@ function renderPath() {
   text('#nextEyebrow', `${complete ? 'LEVEL COMPLETE' : 'NEXT UP'} · ${LEVELS[level].code} · ${LEVELS[level].name.toUpperCase()}`);
   text('#nextTitle', done === TOTAL ? '¡Lo lograste!' : complete ? '¡Nivel completo!' : next.title);
   text('#nextAbout', done === TOTAL ? 'You finished the whole course. Pick any lesson above to practice it again.' : complete ? 'Practice this level again, or pick another one above.' : next.about);
-  document.querySelector('#nextTags').innerHTML = [...next.tags, `${Math.min(QUESTIONS_PER_LESSON, next.quiz.length)} questions`].map(tag => `<span>${tag}</span>`).join('');
+  document.querySelector('#nextTags').innerHTML = [...next.tags, `${QUESTIONS_PER_LESSON} questions`].map(tag => `<span>${tag}</span>`).join('');
   text('#lessonNo', `${LEVELS[level].code}: ${progress[level]} of ${LESSONS_PER_LEVEL} lessons done`);
   document.querySelector('#miniBar').style.width = progress[level] / LESSONS_PER_LEVEL * 100 + '%';
   text('#startLabel', complete ? 'Practice again' : 'Start lesson');
@@ -115,7 +129,7 @@ function answer(button, correct) {
 let opener = null;
 function openLesson(n) {
   if (!isOpen(n)) { notify('Finish the lessons before this one to unlock it.'); return; }
-  lesson = n; practiceReplay = isDone(n); setLevel(levelOf(n)); quiz = pickQuestions(LESSONS[lesson].quiz); step = 0; score = 0; opener = document.activeElement;
+  lesson = n; practiceReplay = isDone(n); setLevel(levelOf(n)); quiz = pickQuestions(LESSONS[lesson]); step = 0; score = 0; opener = document.activeElement;
   render(); modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
   document.querySelector('.modal-card').scrollTop = 0; document.querySelector('#closeModal').focus();
 }
@@ -143,7 +157,7 @@ document.querySelector('#closeModal').onclick = closeLesson;
 modal.onclick = event => { if (event.target === modal) closeLesson(); };
 document.querySelector('#nextQuestion').onclick = () => { if (++step < quiz.length) { render(); document.querySelector('#answers button').focus({ preventScroll: true }); } else finishLesson(); };
 
-document.querySelectorAll('.level').forEach((card, index) => { card.onclick = event => { if (!event.target.closest('.lesson-list')) openLevel(index); }; });
+document.querySelectorAll('.level').forEach((card, index) => { card.onclick = event => { if (!event.composedPath().some(el => el.classList && el.classList.contains('lesson-list'))) openLevel(index); }; });
 document.querySelectorAll('.nav-link').forEach(link => link.onclick = () => { document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active')); link.classList.add('active'); closeMenu(); });
 document.querySelectorAll('.picker-row button').forEach((button, index) => { button.onclick = () => { setLevel(index); notify(`${LEVELS[index].code} selected. Next up: “${LESSONS[nextIn(index)].title}”.`); }; });
 document.querySelector('#helpBtn').onclick = () => notify('Choose an answer, then use Next question to finish a lesson.');

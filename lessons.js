@@ -1,5 +1,5 @@
-// The course: 6 levels (A1 to C2), 4 lessons each. Every lesson has 15 to 20 questions to draw from and asks
-// 10 of them each time, so practicing again brings different ones. To change the 10, edit QUESTIONS_PER_LESSON.
+// The course: 6 levels (A1 to C2), 20 lessons each. Lessons 1 to 4 of every level are here; 5 to 20 are in
+// more-lessons.js. Every lesson has more questions than it needs and asks 10 of them each time, so practicing again brings different ones. To change the 10, edit QUESTIONS_PER_LESSON.
 // To change a question, edit its line: [big text, question, correct answer, wrong answer, wrong answer].
 // The answers are shuffled when shown, so the correct one always comes first here.
 const LEVELS = [
@@ -10,10 +10,9 @@ const LEVELS = [
   { name: 'Shades of meaning', code: 'C1', rank: 'Connoisseur' },
   { name: 'Like a local', code: 'C2', rank: 'Master' }
 ];
-const LESSONS_PER_LEVEL = 4;
 const QUESTIONS_PER_LESSON = 10;
 
-const LESSONS = [
+const FIRST_LESSONS = [
   /* ==================== LEVEL 1 · FIRST STEPS ==================== */
   { title: 'Hello & goodbye', about: 'Greet people, say goodbye and be polite.', tags: ['Greetings', 'Polite words'], quiz: [
     ['Hola', 'What does “Hola” mean?', 'Hello', 'Goodbye', 'Thank you'],
