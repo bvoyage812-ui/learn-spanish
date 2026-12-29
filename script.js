@@ -40,9 +40,28 @@ function pickQuestions({ quiz: all, words }) {
 }
 
 function notify(message) { toast.textContent = message; toast.classList.add('show'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('show'), 2600); }
-function saveProgress() {
+function saveProgress() { writeProgress(); changed(); renderPath(); }
+function writeProgress() {
   try { localStorage.setItem('hola:progress', JSON.stringify(progress)); localStorage.setItem('hola:level', level); } catch {}
-  renderPath();
+}
+// Tells account.js that something worth saving has changed.
+const changed = () => document.dispatchEvent(new Event('hola:changed'));
+
+// The lesson the learner is in the middle of, so that closing the page doesn't lose their place.
+let draft = loadDraft();
+function loadDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem('hola:draft'));
+    const fits = d && LESSONS[d.lesson] && isOpen(d.lesson) && d.practice === isDone(d.lesson) && d.title === LESSONS[d.lesson].title
+      && Array.isArray(d.quiz) && d.quiz.length && d.quiz.every(q => Array.isArray(q) && q.length > 3 && q.every(t => typeof t === 'string'))
+      && Number.isInteger(d.step) && d.step > 0 && d.step <= d.quiz.length && Number.isInteger(d.score) && d.score >= 0 && d.score <= d.step;
+    return fits ? d : null;
+  } catch { return null; }
+}
+function setDraft(value) {
+  draft = value;
+  try { draft ? localStorage.setItem('hola:draft', JSON.stringify(draft)) : localStorage.removeItem('hola:draft'); } catch {}
+  changed();
 }
 function setLevel(index) { level = index; saveProgress(); }
 
@@ -100,8 +119,9 @@ function renderPath() {
   document.querySelector('#nextTags').innerHTML = [...next.tags, `${QUESTIONS_PER_LESSON} questions`].map(tag => `<span>${tag}</span>`).join('');
   text('#lessonNo', `${LEVELS[level].code}: ${progress[level]} of ${LESSONS_PER_LEVEL} lessons done`);
   document.querySelector('#miniBar').style.width = progress[level] / LESSONS_PER_LEVEL * 100 + '%';
-  text('#startLabel', complete ? 'Practice again' : 'Start lesson');
-  text('#continueLabel', complete ? 'Practice again' : done ? 'Continue lesson' : 'Start your first lesson');
+  const resume = draft && draft.lesson === n && draft.step < draft.quiz.length ? `Continue at question ${draft.step + 1}` : '';
+  text('#startLabel', resume || (complete ? 'Practice again' : 'Start lesson'));
+  text('#continueLabel', resume || (complete ? 'Practice again' : done ? 'Continue lesson' : 'Start your first lesson'));
 }
 
 function render() {
@@ -122,6 +142,7 @@ function answer(button, correct) {
   if (right) { score++; button.classList.add('correct'); feedback.textContent = '¡Perfecto! That’s exactly right.'; }
   else { button.classList.add('wrong'); buttons.find(item => item.textContent === correct).classList.add('correct'); feedback.textContent = 'Not quite. The highlighted answer is correct.'; }
   feedback.classList.toggle('missed', !right);
+  setDraft({ lesson, title: LESSONS[lesson].title, practice: practiceReplay, quiz, step: step + 1, score });
   const next = document.querySelector('#nextQuestion'); next.hidden = false; next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' });
 }
 
@@ -129,17 +150,22 @@ function answer(button, correct) {
 let opener = null;
 function openLesson(n) {
   if (!isOpen(n)) { notify('Finish the lessons before this one to unlock it.'); return; }
-  lesson = n; practiceReplay = isDone(n); setLevel(levelOf(n)); quiz = pickQuestions(LESSONS[lesson]); step = 0; score = 0; opener = document.activeElement;
+  lesson = n; practiceReplay = isDone(n); setLevel(levelOf(n)); opener = document.activeElement;
+  const saved = draft && draft.lesson === n && draft.practice === practiceReplay ? draft : null;
+  if (saved) ({ quiz, step, score } = saved); else { quiz = pickQuestions(LESSONS[lesson]); step = 0; score = 0; }
+  if (step >= quiz.length) { finishLesson(); return; } // every question was answered before the page was closed
+  if (saved) notify(`Welcome back! You’re on question ${step + 1} of ${quiz.length}.`);
   render(); modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
   document.querySelector('.modal-card').scrollTop = 0; document.querySelector('#closeModal').focus();
 }
 const continueCourse = () => openLesson(nextIn(level));
 const openLevel = index => openLesson(nextIn(index));
-function closeLesson() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); if (opener && opener.isConnected) opener.focus({ preventScroll: true }); }
+function closeLesson() { renderPath(); modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); if (opener && opener.isConnected) opener.focus({ preventScroll: true }); }
 function finishLesson() {
   const result = `You got ${score} of ${quiz.length}.`, here = levelOf(lesson);
+  setDraft(null);
   if (!practiceReplay) {
-    progress[here]++;
+    progress[here] = Math.max(progress[here], lesson % LESSONS_PER_LEVEL + 1);
     // Level finished: move on to the next one that isn't.
     if (progress[here] === LESSONS_PER_LEVEL) { const later = progress.findIndex((n, i) => i > here && n < LESSONS_PER_LEVEL); if (later > 0) level = later; }
     saveProgress();
@@ -187,6 +213,7 @@ nameModal.onclick = event => { if (event.target === nameModal) setNameModal(fals
 document.querySelector('#nameForm').onsubmit = event => {
   event.preventDefault(); learner = nameInput.value.trim().replace(/\s+/g, ' ');
   try { localStorage.setItem('hola:name', learner); } catch {}
+  changed();
   renderName(); setNameModal(false); if (learner) notify(`¡Mucho gusto, ${learner}!`);
 };
 renderName();
@@ -197,7 +224,7 @@ document.addEventListener('keydown', event => {
   else if (modal.classList.contains('open')) closeLesson();
   else if (document.body.classList.contains('menu-open')) { closeMenu(); menuButton.focus(); }
 });
-saveProgress();
+writeProgress(); renderPath();
 
 document.querySelectorAll('.curriculum-card').forEach((card, index) => { card.querySelector('.course-button').onclick = () => openLevel(index); });
 
@@ -209,7 +236,16 @@ resetButton.onclick = () => {
     resetButton.classList.add('sure'); resetButton.textContent = 'Erase all progress? Press again';
     resetTimer = setTimeout(calmReset, 5000); return;
   }
-  calmReset(); progress = LEVELS.map(() => 0); setLevel(0);
+  calmReset(); progress = LEVELS.map(() => 0); setDraft(null); openLists.clear();
+  try { localStorage.setItem('hola:resetAt', Date.now()); } catch {}
+  setLevel(0);
   document.dispatchEvent(new Event('hola:reset'));
   notify('Progress reset. Pick your level to begin again!');
 };
+
+// account.js has just brought in newer progress from the learner's account.
+document.addEventListener('hola:synced', () => {
+  progress = loadProgress(); level = loadLevel(); draft = loadDraft();
+  try { learner = localStorage.getItem('hola:name') || ''; } catch {}
+  renderName(); renderPath();
+});

@@ -2,11 +2,10 @@
 'use strict';
 const $ = s => document.querySelector(s);
 
-// Async store: today it uses localStorage. To go live, replace the bodies with
-// fetch('/api/state/' + k) calls; nothing else in the app needs to change.
+// Saves in this browser. account.js listens for hola:changed and copies it to the learner's account.
 const store = {
   async get(k, d) { try { const v = localStorage.getItem('hola:' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-  async set(k, v) { try { localStorage.setItem('hola:' + k, JSON.stringify(v)); } catch {} }
+  async set(k, v) { try { localStorage.setItem('hola:' + k, JSON.stringify(v)); } catch {} document.dispatchEvent(new Event('hola:changed')); }
 };
 
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -819,15 +818,15 @@ document.addEventListener('hola:reset', async () => {
   await store.set('cards', S.cards); await store.set('streak', S.streak); await store.set('daily', S.daily); renderStreak(); renderLab();
 });
 
-(async () => {
+async function loadState() {
   S.dialect = await store.get('dialect', 'es-LA');
   S.streak = await store.get('streak', { n: 0, last: null });
   S.daily = await store.get('daily', { date: null, n: 0 }); if (S.daily.date !== today()) S.daily = { date: today(), n: 0 };
   S.cards = Object.assign(freshCards(), await store.get('cards', {}));
   if (S.streak.last && S.streak.last !== today() && S.streak.last !== addDays(-1)) S.streak.n = 0;
   header(); renderStreak(); renderLab();
-  showWord(wbIdx); renderBank();
-})();
+}
+loadState().then(() => { showWord(wbIdx); renderBank(); });
 
 /* ---------- dark mode + color themes ---------- */
 const LIGHT = [['classic', 'Classic'], ['ocean', 'Ocean'], ['lavender', 'Lavender']];
@@ -842,5 +841,8 @@ $('#paletteBtn').onclick = async () => {
   const n = LIGHT[(LIGHT.findIndex(x => x[0] === light) + 1) % LIGHT.length];
   light = n[0]; dark = false; applyTheme(); await store.set('theme', light); await store.set('dark', false); notify(`Theme: ${n[1]}`);
 };
-(async () => { const t = await store.get('theme', 'classic'); light = LIGHT.some(x => x[0] === t) ? t : 'classic'; dark = await store.get('dark', false); applyTheme(); })();
+async function loadTheme() { const t = await store.get('theme', 'classic'); light = LIGHT.some(x => x[0] === t) ? t : 'classic'; dark = await store.get('dark', false); applyTheme(); }
+loadTheme();
+// Newer progress has arrived from the learner's account.
+document.addEventListener('hola:synced', () => { loadState(); loadTheme(); });
 })();

@@ -179,3 +179,7 @@ section[id]{scroll-margin-top:16px}
 .lesson-list .list-toggle{border-color:transparent;text-align:center;color:#c85c3a;text-decoration:underline;padding:8px}
 [data-theme] .lesson-list .list-toggle{color:var(--orange)}
 .levels-grid{align-items:start}
+
+/* ===== Saving to a Google account ===== */
+.save-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:18px 0 16px}.save-bar[hidden]{display:none}
+.save-bar p{margin:0;font-size:13px;color:var(--muted);overflow-wrap:anywhere;text-align:center}.save-bar .name-link{padding:6px 0}
