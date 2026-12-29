@@ -44,7 +44,7 @@ function saveProgress() { writeProgress(); changed(); renderPath(); }
 function writeProgress() {
   try { localStorage.setItem('hola:progress', JSON.stringify(progress)); localStorage.setItem('hola:level', level); } catch {}
 }
-// Tells account.js that something worth saving has changed.
+// Tells share.js when this device's progress last changed.
 const changed = () => document.dispatchEvent(new Event('hola:changed'));
 
 // The lesson the learner is in the middle of, so that closing the page doesn't lose their place.
@@ -237,13 +237,12 @@ resetButton.onclick = () => {
     resetTimer = setTimeout(calmReset, 5000); return;
   }
   calmReset(); progress = LEVELS.map(() => 0); setDraft(null); openLists.clear();
-  try { localStorage.setItem('hola:resetAt', Date.now()); } catch {}
   setLevel(0);
   document.dispatchEvent(new Event('hola:reset'));
   notify('Progress reset. Pick your level to begin again!');
 };
 
-// account.js has just brought in newer progress from the learner's account.
+// share.js has just brought in progress from another device.
 document.addEventListener('hola:synced', () => {
   progress = loadProgress(); level = loadLevel(); draft = loadDraft();
   try { learner = localStorage.getItem('hola:name') || ''; } catch {}

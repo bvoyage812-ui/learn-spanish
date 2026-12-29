@@ -180,6 +180,9 @@ section[id]{scroll-margin-top:16px}
 [data-theme] .lesson-list .list-toggle{color:var(--orange)}
 .levels-grid{align-items:start}
 
-/* ===== Saving to a Google account ===== */
-.save-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:18px 0 16px}.save-bar[hidden]{display:none}
-.save-bar p{margin:0;font-size:13px;color:var(--muted);overflow-wrap:anywhere;text-align:center}.save-bar .name-link{padding:6px 0}
+/* ===== Emailing progress to yourself ===== */
+.save-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:18px 0 16px}
+.save-bar p{margin:0;font-size:13px;color:var(--muted)}
+#shareModal .note{margin:10px 0 18px}#mailGmail{text-decoration:none;display:inline-block}
+.share-more{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0}
+#pasteForm{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}#pasteForm label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}

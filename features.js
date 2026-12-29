@@ -2,7 +2,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 
-// Saves in this browser. account.js listens for hola:changed and copies it to the learner's account.
+// Saves in this browser. share.js listens for hola:changed to know when.
 const store = {
   async get(k, d) { try { const v = localStorage.getItem('hola:' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   async set(k, v) { try { localStorage.setItem('hola:' + k, JSON.stringify(v)); } catch {} document.dispatchEvent(new Event('hola:changed')); }
@@ -822,7 +822,7 @@ async function loadState() {
   S.dialect = await store.get('dialect', 'es-LA');
   S.streak = await store.get('streak', { n: 0, last: null });
   S.daily = await store.get('daily', { date: null, n: 0 }); if (S.daily.date !== today()) S.daily = { date: today(), n: 0 };
-  S.cards = Object.assign(freshCards(), await store.get('cards', {}));
+  S.cards = freshCards(); const kept = await store.get('cards', {}); for (const w in S.cards) if (kept[w]) S.cards[w] = kept[w];
   if (S.streak.last && S.streak.last !== today() && S.streak.last !== addDays(-1)) S.streak.n = 0;
   header(); renderStreak(); renderLab();
 }
@@ -843,6 +843,6 @@ $('#paletteBtn').onclick = async () => {
 };
 async function loadTheme() { const t = await store.get('theme', 'classic'); light = LIGHT.some(x => x[0] === t) ? t : 'classic'; dark = await store.get('dark', false); applyTheme(); }
 loadTheme();
-// Newer progress has arrived from the learner's account.
+// Progress has arrived from another device.
 document.addEventListener('hola:synced', () => { loadState(); loadTheme(); });
 })();
