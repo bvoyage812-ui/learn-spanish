@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hola | Learn Spanish</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <script>try{var d=JSON.parse(localStorage.getItem("hola:dark")),t=JSON.parse(localStorage.getItem("hola:theme"));var v=d?"dark":(t==="ocean"||t==="lavender"?t:"");if(v)document.documentElement.setAttribute("data-theme",v)}catch(e){}</script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="features.css" />
+  </head>
+  <body>
+    <div class="menu-shade" id="menuShade"></div>
+    <aside class="sidebar" id="sidebar">
+      <button class="menu-close" id="menuClose" type="button" aria-label="Close menu">×</button>
+      <a class="brand" href="#top"><span>h</span> hola</a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#top"><b>⌂</b> Home</a>
+        <a class="nav-link" href="#levels"><b>▱</b> My path</a>
+        <a class="nav-link" href="#practice"><b>◉</b> Practice</a>
+        <a class="nav-link" href="#words"><b>✦</b> Word bank</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="daily-card"><span>🔥</span><div><strong id="streak">0 day streak</strong><small id="streakNote">Practice today to start one!</small></div></div>
+        <button class="profile" id="profileBtn"><span class="avatar" id="avatar">☺</span><span><strong id="profileName">Add your name</strong><small id="profileLevel">A1 · Explorer</small></span><i>⌄</i></button>
+      </div>
+    </aside>
+
+    <main id="top">
+      <p class="top-quote">You've got this. You would love to know the latinos and latinas making jokes about things.</p>
+      <header>
+        <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <div class="greeting"><p id="today"></p><h1><em id="greet" style="font-style:normal">Buenos días</em><b id="greetName"></b> <span>☀</span></h1><button class="name-link" id="nameBtn" type="button">Add your name</button></div>
+        <div class="header-actions"><button id="paletteBtn" aria-label="Change color theme" title="Change color theme">🎨</button><button id="themeBtn" aria-label="Toggle dark mode" title="Dark mode" aria-pressed="false">◐</button><button class="help" id="helpBtn" aria-label="Help">?</button></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">YOUR DAILY SPANISH</div>
+          <h2>A little every day,<br /><em>un montón</em> over time.</h2>
+          <p>You're building a beautiful habit. Pick up where you left off and make today count.</p>
+          <button class="primary" id="continueBtn"><b id="continueLabel">Start your first lesson</b> <span>→</span></button>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+          <div class="arch"></div><div class="hill hill-one"></div><div class="hill hill-two"></div>
+          <div class="leaf leaf-one">❧</div><div class="leaf leaf-two">❧</div>
+          <div class="travel-card"><span>✦</span><strong>¡Vamos!</strong><small>Let's go!</small></div>
+        </div>
+      </section>
+
+      <section class="progress-row" aria-label="Learning progress">
+        <div class="metric"><span class="metric-icon orange">◒</span><div><small>Current level</small><strong id="levelName">A1 · Explorer</strong></div></div>
+        <div class="metric"><span class="metric-icon purple">⚑</span><div><small>Lessons completed</small><strong><span id="completedCount">0</span> of <span id="totalLessons">12</span></strong></div></div>
+        <div class="metric"><span class="metric-icon green">⌁</span><div><small>Words learned</small><strong><span id="wordsLearned">0</span> words</strong></div></div>
+      </section>
+
+      <section class="section-head" id="levels"><div><p class="eyebrow">YOUR LEARNING PATH</p><h2>Find your footing</h2></div><a href="#roadmap">View all levels <span>→</span></a></section>
+      <section class="levels-grid">
+        <article class="level selected"><div class="level-top"><span class="level-tag">LEVEL 1</span><span class="level-badge"></span></div><div class="level-art orange-art">¡Hola!</div><h3>First steps</h3><p>Greetings, introductions &amp; basics</p><div class="bar"><span></span></div><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
+        <article class="level"><div class="level-top"><span class="level-tag">LEVEL 2</span><span class="level-badge"></span></div><div class="level-art pink-art">¿Cómo<br/>estás?</div><h3>Everyday you</h3><p>People, routines &amp; conversations</p><div class="bar"><span></span></div><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
+        <article class="level"><div class="level-top"><span class="level-tag">LEVEL 3</span><span class="level-badge"></span></div><div class="level-art blue-art">Mi mundo</div><h3>Your world</h3><p>Places, food &amp; getting around</p><div class="bar"><span></span></div><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
+      </section>
+
+      <section class="curriculum" id="roadmap" aria-labelledby="curriculum-title">
+        <div class="section-head"><div><p class="eyebrow">COMPLETE CURRICULUM</p><h2 id="curriculum-title">Your Spanish roadmap</h2></div><div class="curriculum-actions"><span class="curriculum-note">12 guided lessons</span><button class="reset-button" id="resetProgress" type="button">Reset progress</button></div></div>
+        <div class="curriculum-grid">
+          <article class="curriculum-card selected" data-course="a1"><div class="course-top"><span>A1 · BEGINNER</span><b>Start here</b></div><h3>Build your foundation</h3><p>Clear sounds, useful first phrases, and the building blocks of a sentence.</p><ul><li>The alphabet and consistent Spanish sounds</li><li>Greetings, goodbyes, and polite expressions</li><li>Numbers, days of the week, and telling time</li><li>Subject pronouns: <em>yo, t&uacute;, &eacute;l, ella</em></li><li>Two verbs for “to be”: <em>ser</em> (identity, traits) and <em>estar</em> (states, location)</li></ul><button class="course-button" type="button"><b class="course-label">Start from the beginning</b> <span>→</span></button></article>
+          <article class="curriculum-card" data-course="a2"><div class="course-top"><span>A2 · ELEMENTARY</span><b>In progress</b></div><h3>Talk about everyday life</h3><p>Use the language for food, people, shopping, and the things you do each day.</p><ul><li>Noun gender and plural forms</li><li>Regular present tense: <em>-ar, -er, -ir</em></li><li>Adjectives that match gender and number</li><li>Food, shopping, prices, and ordering</li><li>Family members and personal descriptions</li></ul><button class="course-button" type="button"><b class="course-label">Continue A2</b> <span>→</span></button></article>
+          <article class="curriculum-card" data-course="b1"><div class="course-top"><span>B1/B2 · INTERMEDIATE</span><b>Up next</b></div><h3>Express richer ideas</h3><p>Tell stories, talk about what might happen, and add nuance to every conversation.</p><ul><li>Preterite and imperfect past tenses</li><li>Future plans and conditional possibilities</li><li>Reflexive verbs for daily routines</li><li>Direct and indirect object pronouns</li><li>An introduction to the subjunctive</li></ul><button class="course-button" type="button"><b class="course-label">Preview B1/B2</b> <span>→</span></button></article>
+        </div>
+      </section>
+
+      <section class="practice-hub" id="practice">
+        <div class="section-head"><div><p class="eyebrow">PRACTICE</p><h2>Train your Spanish</h2></div>
+          <div class="dialect" role="group" aria-label="Spanish dialect"><button data-d="es-LA" aria-pressed="true">Latin America</button><button data-d="es-ES" aria-pressed="false">Spain</button></div></div>
+        <section class="lesson-panel" id="lesson">
+        <div class="lesson-info"><p class="eyebrow" id="nextEyebrow"></p><h2 id="nextTitle"></h2><p id="nextAbout"></p><div class="lesson-pills" id="nextTags"></div></div>
+        <div class="lesson-cta"><div class="mini-progress"><span id="lessonNo">Lesson 1 of 12</span><div><i id="miniBar"></i></div></div><button class="primary" id="startLesson"><b id="startLabel">Start lesson</b> <span>→</span></button></div>
+      </section>
+        <div class="goal-strip">
+          <div class="goal"><small>Daily goal</small><strong id="goalText">0 of 10 answers</strong><div class="bar"><span id="goalBar" style="width:0"></span></div></div>
+          <div class="goal"><small>Due for review</small><strong id="goalDue">12 cards</strong></div>
+          <div class="goal"><small>This session</small><strong id="goalScore">No quiz yet</strong></div>
+        </div>
+        <div class="mode-grid" role="tablist" aria-label="Practice modes">
+          <button data-tab="sounds" class="on"><b>♪</b><strong>Sounds</strong><small>Vowels, ñ, rr and more</small></button>
+          <button data-tab="verbs"><b>⇄</b><strong>Verbs</strong><small>Present-tense tables</small></button>
+          <button data-tab="typed"><b>✎</b><strong>Typed quiz</strong><small>Words, plurals, articles</small></button>
+          <button data-tab="review"><b>↻</b><strong>Review</strong><small><span id="dueCount">0</span> cards due</small></button>
+        </div>
+        <div class="lab-body" id="labBody"></div>
+      </section>
+
+      <section class="wordbank" id="words">
+        <div class="section-head"><div><p class="eyebrow">WORD BANK</p><h2>Words to know</h2></div><button class="ghost" id="newWord">New word ↻</button></div>
+        <div class="wotd">
+          <div class="word-icon">☼</div>
+          <div class="wotd-main"><span class="word-label">WORD OF THE DAY</span><h3 id="spanishWord">amigo</h3><p id="wordType">noun · masculine</p></div>
+          <div class="wotd-mean"><span class="word-label">ENGLISH</span><h3 id="englishWord">friend</h3></div>
+          <p class="wotd-ex" id="exampleText"></p>
+        </div>
+        <div class="wb-tools">
+          <div class="wb-chips" id="wbChips"></div>
+          <div class="dict-check"><input id="dictInput" placeholder="Check a Spanish word…" autocomplete="off" spellcheck="false"><button class="ghost-btn" id="dictBtn">Check</button></div>
+        </div>
+        <p class="dict-out" id="dictOut"></p>
+        <p class="wb-meta" id="wbCount"></p>
+        <div class="wb-grid" id="wbGrid"></div>
+        <div class="wb-more"><button class="ghost-btn" id="wbMore" type="button">Show more words</button><button class="ghost-btn" id="wbLess" type="button" hidden>Show fewer</button></div>
+      </section>
+    </main>
+
+    <div class="modal" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonQuestion" aria-hidden="true"><div class="modal-card"><button class="close" id="closeModal" aria-label="Close">×</button><p class="eyebrow" id="lessonStep"></p><div class="bar"><span id="lessonBar" style="width:0"></span></div><div class="lesson-symbol" id="lessonSymbol"></div><h2 id="lessonQuestion"></h2><div class="answers" id="answers"></div><p class="feedback" id="feedback" aria-live="polite"></p><button class="primary next-question" id="nextQuestion" hidden><b id="nextLabel">Next question</b> <span>→</span></button></div></div>
+    <div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameTitle" aria-hidden="true"><form class="modal-card" id="nameForm"><button class="close" id="closeName" type="button" aria-label="Close">×</button><h2 id="nameTitle">¿Cómo te llamas?</h2><p class="note">What should we call you? Your name stays in this browser.</p><input class="name-input" id="nameInput" maxlength="24" autocomplete="given-name" aria-label="Your name" placeholder="Your name"><button class="primary" type="submit">Save</button></form></div>
+    <div class="toast" id="toast" role="status"></div>
+    <style>
+      .curriculum{margin-top:52px}.curriculum .section-head{margin-bottom:18px}.curriculum-actions{display:flex;align-items:center;gap:12px}.curriculum-note{font-size:12px;color:#7b847e;font-weight:700}.reset-button{border:1px solid #dfd6c9;border-radius:8px;background:var(--paper);color:#a14e36;padding:8px 10px;font:700 11px "DM Sans";cursor:pointer}.reset-button:hover{background:#fff1eb}.curriculum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.curriculum-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;min-height:400px;transition:transform .2s,box-shadow .2s}.curriculum-card:hover{transform:translateY(-3px);box-shadow:0 9px 23px #34463c12}.curriculum-card.featured{border:2px solid #e78465;padding:21px;box-shadow:0 4px 14px #e4815d16}.course-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1px;font-weight:700;color:#777f7a}.course-top b{font-size:9px;letter-spacing:.6px;border-radius:10px;background:#f7e5dc;color:#c65d3b;padding:5px 7px}.curriculum-card h3{font:600 24px Fraunces,serif;letter-spacing:-.6px;margin:22px 0 8px}.curriculum-card>p{font-size:13px;line-height:1.45;color:var(--muted);margin:0 0 17px}.curriculum-card ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}.curriculum-card li{font-size:12px;line-height:1.35;padding-left:18px;position:relative}.curriculum-card li:before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:50%;background:#ef9a5d}.curriculum-card.featured li:before{background:#d46a52}.course-button{margin-top:auto;align-self:flex-start;border:0;background:transparent;color:#c85c3a;padding:0;font:700 12px "DM Sans";cursor:pointer}.course-button span{font-size:17px;margin-left:7px}.course-button:hover{color:#8f3f28}@media(max-width:850px){.curriculum-grid{grid-template-columns:1fr}.curriculum-card{min-height:0}}@media(max-width:580px){.curriculum{margin-top:35px}.curriculum-actions{align-items:flex-end;flex-direction:column;gap:7px}.curriculum-card h3{font-size:22px}}
+      .level{cursor:pointer;transition:transform .2s,box-shadow .2s}.level:hover{transform:translateY(-3px);box-shadow:0 8px 17px #3c493d16}.answers button.wrong{border-color:#e57a63;background:#fff0ec}.next-question{margin-top:4px}.toast{position:fixed;right:25px;bottom:25px;background:#273f36;color:#fff;padding:13px 17px;border-radius:9px;box-shadow:0 8px 24px #1c322a33;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:20;font-size:13px}.toast.show{opacity:1;transform:none}
+    </style>
+    <script src="lessons.js" charset="utf-8"></script>
+    <script src="script.js" charset="utf-8"></script>
+    <script src="features.js" charset="utf-8"></script>
+  </body>
+</html>
