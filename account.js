@@ -111,7 +111,7 @@ async function sync() {
   }
 }
 
-if (!FIREBASE_CONFIG) return;
+if (!FIREBASE_CONFIG || location.protocol === 'file:') return; // Google sign-in needs a web address
 show();
 signIn.onclick = async () => {
   signIn.disabled = true;
