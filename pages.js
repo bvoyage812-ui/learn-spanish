@@ -29,4 +29,25 @@ function show(moved) {
 }
 addEventListener('hashchange', () => show(true));
 show(false);
+
+/* Browsers can keep an old copy of the site for a while. When the page opens, or is returned to,
+   ask the website for the current one, and reload once if its ?v= number is higher than ours. */
+const versionIn = html => Number((html.match(/pages\.js\?v=(\d+)/) || [])[1]) || 0;
+const mine = versionIn(document.querySelector('script[src^="pages.js"]').getAttribute('src'));
+let checkedAt = 0;
+async function checkForUpdate() {
+  if (location.protocol === 'file:' || Date.now() - checkedAt < 60000) return;
+  checkedAt = Date.now();
+  try {
+    const reply = await fetch(location.pathname + location.search, { cache: 'reload' }); if (!reply.ok) return;
+    const latest = versionIn(await reply.text());
+    if (latest <= mine || Number(sessionStorage.getItem('hola:updated')) >= latest) return;
+    const typing = document.querySelector('#ans, #dictInput:focus');
+    if (document.querySelector('.modal.open') || (typing && typing.value)) { checkedAt = 0; return; } // not in the middle of something; try next time
+    sessionStorage.setItem('hola:updated', latest);
+    location.reload();
+  } catch {} // offline: keep going with this copy
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
+addEventListener('load', checkForUpdate);
 })();
