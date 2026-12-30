@@ -141,7 +141,6 @@ function vReview() {
 }
 
 function renderLab(focus) {
-  document.querySelectorAll('.mode-grid [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.querySelectorAll('.dialect button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === S.dialect));
   $('#dueCount').textContent = due().length;
   renderGoals();
@@ -808,7 +807,11 @@ $('#labBody').addEventListener('click', e => {
   else if ('next' in t.dataset) { if (tab === 'typed') newTyped(); else rq = null; renderLab(true); }
 });
 $('#labBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'ans') check(); });
-document.querySelectorAll('.mode-grid [data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; renderLab(true); });
+// Each practice tool is its own page. pages.js says when one opens.
+document.addEventListener('hola:page', e => {
+  const next = { sounds: 'sounds', verbs: 'verbs', quiz: 'typed', review: 'review' }[e.detail.page]; if (!next) return;
+  tab = next; renderLab(e.detail.moved && matchMedia('(hover: hover)').matches); // on a phone, don't pop up the keyboard
+});
 document.querySelectorAll('.dialect button').forEach(b => b.onclick = async () => {
   S.dialect = b.dataset.d; await store.set('dialect', S.dialect); renderLab();
   notify(S.dialect === 'es-ES' ? 'Spanish from Spain: vosotros and “th” sounds.' : 'Latin American Spanish: ustedes and “s” sounds.');

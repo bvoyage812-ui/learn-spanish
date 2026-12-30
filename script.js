@@ -115,7 +115,7 @@ function renderPath() {
 
   text('#nextEyebrow', `${complete ? 'LEVEL COMPLETE' : 'NEXT UP'} · ${LEVELS[level].code} · ${LEVELS[level].name.toUpperCase()}`);
   text('#nextTitle', done === TOTAL ? '¡Lo lograste!' : complete ? '¡Nivel completo!' : next.title);
-  text('#nextAbout', done === TOTAL ? 'You finished the whole course. Pick any lesson above to practice it again.' : complete ? 'Practice this level again, or pick another one above.' : next.about);
+  text('#nextAbout', done === TOTAL ? 'You finished the whole course. Pick any lesson in My path to practice it again.' : complete ? 'Practice this level again, or pick another one in My path.' : next.about);
   document.querySelector('#nextTags').innerHTML = [...next.tags, `${QUESTIONS_PER_LESSON} questions`].map(tag => `<span>${tag}</span>`).join('');
   text('#lessonNo', `${LEVELS[level].code}: ${progress[level]} of ${LESSONS_PER_LEVEL} lessons done`);
   document.querySelector('#miniBar').style.width = progress[level] / LESSONS_PER_LEVEL * 100 + '%';
@@ -184,7 +184,7 @@ modal.onclick = event => { if (event.target === modal) closeLesson(); };
 document.querySelector('#nextQuestion').onclick = () => { if (++step < quiz.length) { render(); document.querySelector('#answers button').focus({ preventScroll: true }); } else finishLesson(); };
 
 document.querySelectorAll('.level').forEach((card, index) => { card.onclick = event => { if (!event.composedPath().some(el => el.classList && el.classList.contains('lesson-list'))) openLevel(index); }; });
-document.querySelectorAll('.nav-link').forEach(link => link.onclick = () => { document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active')); link.classList.add('active'); closeMenu(); });
+document.querySelectorAll('.sidebar nav a, .brand').forEach(link => link.addEventListener('click', closeMenu)); // pages.js marks the current page
 document.querySelectorAll('.picker-row button').forEach((button, index) => { button.onclick = () => { setLevel(index); notify(`${LEVELS[index].code} selected. Next up: “${LESSONS[nextIn(index)].title}”.`); }; });
 document.querySelector('#helpBtn').onclick = () => notify('Choose an answer, then use Next question to finish a lesson.');
 
