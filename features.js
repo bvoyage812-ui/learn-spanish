@@ -122,7 +122,7 @@ function vSounds() {
   const card = ([l, h, vowel, ...words]) => `<div class="sound-card"><b>${l}</b><span>${h}</span>${
     vowel ? `<button class="say say-vowel" data-say="vowels/${vowel}" aria-label="Hear the sound of ${l}"><i aria-hidden="true">▶</i>Hear “${l.toLowerCase()}”</button>` : ''}${
     words.map(([w, en, file]) => `<button class="say" data-say="${S.dialect}/${file || w}" aria-label="Hear ${w}, ${en}"><i aria-hidden="true">▶</i><span lang="es">${w}</span><small>${en}</small></button>`).join('')}</div>`;
-  return `<p class="note">Press ▶ to hear an AI voice say it. Each word is said twice. Spanish has five pure vowels, and they never change.</p><div class="sound-grid">${
+  return `<p class="note">Press ▶ to hear an AI voice say it. Spanish has five pure vowels, and they never change.</p><div class="sound-grid">${
     [...SOUNDS, ['C / Z', cz, '', ...CZ_WORDS]].map(card).join('')}</div>`;
 }
 /* One recording at a time. Pressing the same button again starts it over. */
@@ -133,7 +133,7 @@ function stopVoice() {
 }
 function say(button) {
   stopVoice();
-  const a = voice = new Audio(`audio/${button.dataset.say}.mp3`), end = () => { if (voice === a) stopVoice(); };
+  const a = voice = new Audio(`audio/${button.dataset.say}.mp3?v=2`), end = () => { if (voice === a) stopVoice(); };
   button.classList.add('playing'); a.onended = end;
   a.play().catch(() => { if (voice !== a) return; end(); notify('The sound didn’t play. Check your connection and try again.'); });
 }
