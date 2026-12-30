@@ -1,0 +1,5 @@
+These recordings were made with Piper, a free AI voice program.
+Latin America: Piper voice es_MX "claude" (Apache 2.0), by HirCoir.
+Spain and vowels: Piper voice es_ES "sharvard", trained on the Sharvard Corpus
+(https://datashare.ed.ac.uk/handle/10283/574), used under CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/).

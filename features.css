@@ -9,10 +9,16 @@
 .lab-body{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:24px}
 .lab-body .lab-tabs{margin-top:0}
 .note{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.5}
-.sound-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.sound-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .sound-card{display:grid;gap:3px;text-align:left;border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px;font-family:"DM Sans"}
 .sound-card b{font:600 28px Fraunces,serif;color:#913c27}
 .sound-card span{font-size:12px;color:var(--ink)}.sound-card small{font-size:11px;color:var(--muted)}
+.sound-card{align-content:start}
+.say{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:5px;padding:6px 11px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--ink);font:600 14px "DM Sans",sans-serif;text-align:left;cursor:pointer}
+.sound-card .say span{font-size:14px}.sound-card .say small{margin-left:auto;font-weight:400;font-size:12px}
+.say i{font-style:normal;font-size:11px;color:#913c27}[data-theme] .say i{color:var(--orange)}
+.say:hover,.say.playing{border-color:currentColor}.say.playing i{animation:sayPulse .7s ease-in-out infinite alternate}
+@keyframes sayPulse{to{opacity:.25}}@media (prefers-reduced-motion:reduce){.say.playing i{animation:none}}
 .vtable{border-collapse:collapse;width:100%;max-width:420px;margin-bottom:14px}
 .vtable td{padding:9px 6px;border-bottom:1px solid var(--line);font-size:14px}
 .vtable td:first-child{color:var(--muted)}

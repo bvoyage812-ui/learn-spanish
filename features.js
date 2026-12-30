@@ -61,10 +61,19 @@ const VERBS = {
   vivir: ['vivo', 'vives', 'vive', 'vivimos', 'vivís', 'viven']
 };
 const PRON = ['yo', 'tú', 'él / ella / usted', 'nosotros', 'vosotros', 'ellos / ellas / ustedes'];
+// [letter, hint, vowel recording or '', [word, meaning, recording]…]. Recordings are in audio/, one folder per dialect.
 const SOUNDS = [
-  ['A', '“ah”', 'casa'], ['E', '“eh”', 'mesa'], ['I', '“ee”', 'sí'], ['O', '“oh”', 'sol'], ['U', '“oo”', 'luna'],
-  ['H', 'always silent', 'hola'], ['Ñ', '“ny” as in canyon', 'año'], ['RR', 'rolled r', 'perro'], ['LL', '“y” as in yes', 'llave']
+  ['A', '“ah”', 'a', ['casa', 'house'], ['mapa', 'map'], ['cama', 'bed']],
+  ['E', '“eh”', 'e', ['mesa', 'table'], ['leche', 'milk'], ['verde', 'green']],
+  ['I', '“ee”', 'i', ['sí', 'yes', 'si'], ['isla', 'island'], ['amigo', 'friend']],
+  ['O', '“oh”', 'o', ['sol', 'sun'], ['ocho', 'eight'], ['foto', 'photo']],
+  ['U', '“oo”', 'u', ['luna', 'moon'], ['uno', 'one'], ['azul', 'blue']],
+  ['H', 'always silent', '', ['hola', 'hello'], ['hotel', 'hotel'], ['hijo', 'son']],
+  ['Ñ', '“ny” as in canyon', '', ['año', 'year', 'anyo'], ['niña', 'girl', 'ninya'], ['español', 'Spanish', 'espanyol']],
+  ['RR', 'rolled r', '', ['perro', 'dog'], ['tierra', 'land'], ['guitarra', 'guitar']],
+  ['LL', '“y” as in yes', '', ['llave', 'key'], ['silla', 'chair'], ['caballo', 'horse']]
 ];
+const CZ_WORDS = [['zapato', 'shoe'], ['cinco', 'five'], ['gracias', 'thank you']];
 
 const S = { dialect: 'es-LA', daily: { date: null, n: 0 }, streak: { n: 0, last: null }, cards: {} };
 let tab = 'sounds', verb = 'hablar', tq = null, rq = null, tScore = { ok: 0, n: 0 };
@@ -110,8 +119,23 @@ function header() {
 /* ---------- lab views ---------- */
 function vSounds() {
   const cz = S.dialect === 'es-ES' ? '“th” as in think' : '“s” as in see';
-  return `<p class="note">Spanish has five pure vowels, and they never change.</p><div class="sound-grid">${
-    [...SOUNDS, ['C / Z', cz, 'zapato']].map(([l, h, w]) => `<div class="sound-card"><b>${l}</b><span>${h}</span><small>${w}</small></div>`).join('')}</div>`;
+  const card = ([l, h, vowel, ...words]) => `<div class="sound-card"><b>${l}</b><span>${h}</span>${
+    vowel ? `<button class="say say-vowel" data-say="vowels/${vowel}" aria-label="Hear the sound of ${l}"><i aria-hidden="true">▶</i>Hear “${l.toLowerCase()}”</button>` : ''}${
+    words.map(([w, en, file]) => `<button class="say" data-say="${S.dialect}/${file || w}" aria-label="Hear ${w}, ${en}"><i aria-hidden="true">▶</i><span lang="es">${w}</span><small>${en}</small></button>`).join('')}</div>`;
+  return `<p class="note">Press ▶ to hear an AI voice say it. Each word is said twice. Spanish has five pure vowels, and they never change.</p><div class="sound-grid">${
+    [...SOUNDS, ['C / Z', cz, '', ...CZ_WORDS]].map(card).join('')}</div>`;
+}
+/* One recording at a time. Pressing the same button again starts it over. */
+let voice = null;
+function stopVoice() {
+  if (voice) { voice.pause(); voice = null; }
+  document.querySelectorAll('.say.playing').forEach(b => b.classList.remove('playing'));
+}
+function say(button) {
+  stopVoice();
+  const a = voice = new Audio(`audio/${button.dataset.say}.mp3`), end = () => { if (voice === a) stopVoice(); };
+  button.classList.add('playing'); a.onended = end;
+  a.play().catch(() => { if (voice !== a) return; end(); notify('The sound didn’t play. Check your connection and try again.'); });
 }
 function vVerbs() {
   const es = S.dialect === 'es-ES', f = VERBS[verb];
@@ -801,7 +825,8 @@ $('#dictInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkD
 /* ---------- wiring ---------- */
 $('#labBody').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.verb) { verb = t.dataset.verb; renderLab(); }
+  if (t.dataset.say) say(t);
+  else if (t.dataset.verb) { verb = t.dataset.verb; renderLab(); }
   else if (t.dataset.ch) { const i = $('#ans'); if (i && !i.disabled) { i.value += t.dataset.ch; i.focus(); } }
   else if ('check' in t.dataset) check();
   else if ('next' in t.dataset) { if (tab === 'typed') newTyped(); else rq = null; renderLab(true); }
@@ -809,11 +834,12 @@ $('#labBody').addEventListener('click', e => {
 $('#labBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'ans') check(); });
 // Each practice tool is its own page. pages.js says when one opens.
 document.addEventListener('hola:page', e => {
+  stopVoice();
   const next = { sounds: 'sounds', verbs: 'verbs', quiz: 'typed', review: 'review' }[e.detail.page]; if (!next) return;
   tab = next; renderLab(e.detail.moved && matchMedia('(hover: hover)').matches); // on a phone, don't pop up the keyboard
 });
 document.querySelectorAll('.dialect button').forEach(b => b.onclick = async () => {
-  S.dialect = b.dataset.d; await store.set('dialect', S.dialect); renderLab();
+  stopVoice(); S.dialect = b.dataset.d; await store.set('dialect', S.dialect); renderLab();
   notify(S.dialect === 'es-ES' ? 'Spanish from Spain: vosotros and “th” sounds.' : 'Latin American Spanish: ustedes and “s” sounds.');
 });
 document.addEventListener('hola:reset', async () => {
