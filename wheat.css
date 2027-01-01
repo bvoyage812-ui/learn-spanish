@@ -1,0 +1,58 @@
+/* Wheat field: the light look, after Van Gogh's sunset over the wheat fields near Arles (1888).
+   Blue-green sky above, gold below, rust roofs for whatever you press. wheatfield.jpg is the painting itself;
+   sky.svg and wheat.svg are brushstrokes drawn to match. */
+[data-theme=wheat]{--cream:#f7dc7c;--paper:#fffaea;--ink:#2c2433;--muted:#5d5560;--line:#e2cb86;--soft:#fbeab5;--field:#fffefa;--orange:#b23a14;--accent-dark:#762208;--hero:#f6c832;--ok:#dff0d2;--bad:#fbdccf;--rust:#8f2b0f}
+[data-theme=wheat] body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(wheat.svg?v=14) bottom/1000px repeat-x,url(sky.svg?v=14) top/1000px repeat-x,linear-gradient(#bcd8cc,#d7e5c4 38%,#f5e08a 66%,#f4c83f)}
+[data-theme=wheat] .sidebar{background:#fffaea}
+/* Words that sit straight on the sky or the field */
+[data-theme=wheat] .top-quote,[data-theme=wheat] .name-link,[data-theme=wheat] .back-link,[data-theme=wheat] .section-head a{color:var(--rust)}
+[data-theme=wheat] .greeting p,[data-theme=wheat] .eyebrow,[data-theme=wheat] .wb-meta,[data-theme=wheat] .curriculum-note,[data-theme=wheat] .save-bar p{color:#463f4c}
+[data-theme=wheat] .greeting h1 span{color:#a34d0c}
+[data-theme=wheat] .level-tag,[data-theme=wheat] .word-label,[data-theme=wheat] .level-foot,[data-theme=wheat] .course-top,[data-theme=wheat] .mini-progress{color:var(--muted)}
+[data-theme=wheat] .pill,[data-theme=wheat] .course-top b{background:#fbdf85;color:#6b2a0c}
+[data-theme=wheat] .level.selected,[data-theme=wheat] .curriculum-card.selected{box-shadow:0 6px 22px #8f4a0f33}
+[data-theme=wheat] .metric-icon,[data-theme=wheat] .word-icon{background:#fbdf85;color:#8f3a0f}
+[data-theme=wheat] .mini-progress i,[data-theme=wheat] .curriculum-card li:before{background:#d9921c}
+[data-theme=wheat] .dialect button[aria-pressed=true]{background:#3d5a74}
+[data-theme=wheat] .course-button:hover{color:var(--accent-dark)}
+[data-theme=wheat] .toast{background:#2c2433}
+
+/* The home picture is the painting. */
+[data-theme=wheat] .hero{color:var(--ink);box-shadow:0 8px 26px #8f4a0f33}
+[data-theme=wheat] .hero-copy>p,[data-theme=wheat] .hero .eyebrow{color:#40323a}
+[data-theme=wheat] .hero h2 em{color:var(--rust)}
+[data-theme=wheat] .hero-visual{background:url(wheatfield.jpg?v=14) 66% 0/cover}
+[data-theme=wheat] .hero-visual :is(.sun,.arch,.hill,.cloud,.leaf){display:none}
+[data-theme=wheat] .hero-visual .flags{color:#2c2433}[data-theme=wheat] .hero-visual .flags .todo{fill:#fffaea;opacity:.6}
+[data-theme=wheat] .travel-card{right:auto;left:22px;bottom:20px;color:var(--ink)}
+
+/* Each level is a different hour over the same field. */
+[data-theme=wheat] .level-art{color:#2c2433;background:url(wheat.svg?v=14) var(--at,0) 100%/560px 74px repeat-x,var(--hour)}
+[data-theme=wheat] .orange-art{--hour:linear-gradient(#bfdccb,#f6e08a 62%,#f3c02c)}
+[data-theme=wheat] .pink-art{--at:-150px;--hour:linear-gradient(#f3c9b0,#f8d98c 62%,#eda83a)}
+[data-theme=wheat] .blue-art{--at:-280px;--hour:linear-gradient(#98c1cf,#dfe6b4 62%,#edc63f)}
+[data-theme=wheat] .green-art{--at:-90px;--hour:linear-gradient(#a9cf9f,#e6e48e 62%,#dcc040)}
+[data-theme=wheat] .purple-art{--at:-400px;--hour:linear-gradient(#bdb0d6,#f0cfa6 62%,#e9ab45)}
+[data-theme=wheat] .sand-art{--at:-340px;--hour:linear-gradient(#f2a97c,#f8cf6a 62%,#e59124)}
+
+/* Inside a lesson */
+[data-theme=wheat] .modal{background:#2c2433b8}
+[data-theme=wheat] .lesson-card{background:url(wheat.svg?v=14) bottom/820px 250px repeat-x,url(sky.svg?v=14) top/820px repeat-x,linear-gradient(#bcd8cc,#dbe7c6 45%,#f7e597 70%,#f6cf52)}
+[data-theme=wheat] .lesson-head p,[data-theme=wheat] .lesson-head button,[data-theme=wheat] .quiet-btn,[data-theme=wheat] .done-body p:not(.done-score){color:#3f3846}
+[data-theme=wheat] .lesson-symbol{background:#ffd92e;color:#2c2433;box-shadow:0 0 0 8px #ffe76b66,0 0 46px #ffe24d}
+[data-theme=wheat] .lesson-card .flags .todo{opacity:.16}
+[data-theme=wheat] .lesson-card .answers button{border-color:#d3b568}
+[data-theme=wheat] .lesson-card .answers button:disabled{opacity:1;color:#7d7480}
+[data-theme=wheat] .lesson-card .answers button.correct,[data-theme=wheat] .lesson-card .answers button.wrong{color:var(--ink)}
+[data-theme=wheat] .lesson-card .answers button.correct{border-color:#3c8a4e}[data-theme=wheat] .lesson-card .answers button.wrong{border-color:#c2431f}
+[data-theme=wheat] .answers button:hover:not(.correct):not(.wrong){background:#fffefa!important}
+[data-theme=wheat] .lesson-card .feedback{background:#fffaea;border-radius:12px;padding:10px 14px}
+[data-theme=wheat] .lesson-card .feedback:empty{display:none}
+[data-theme=wheat] .lesson-card .feedback b{color:#24683a}[data-theme=wheat] .lesson-card .feedback.missed b{color:var(--rust)}
+[data-theme=wheat] .lesson-card .done-body h2{color:var(--rust)}
+[data-theme=wheat] .again li{background:#fffaea}
+
+/* A bit of paper behind small words, so the wheat never runs through them */
+[data-theme=wheat] .save-bar p,[data-theme=wheat] .quiet-btn{background:#fffaead9;border-radius:10px;padding:8px 14px}
+[data-theme=wheat] .quiet-btn{justify-self:center}
+[data-theme=wheat] .dict-out.good{color:#1f5f34}[data-theme=wheat] .dict-out.bad{color:var(--rust)}[data-theme=wheat] .dict-out.near{color:#6b3f05}
