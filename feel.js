@@ -52,9 +52,9 @@ function play(notes) {
 const buzz = pattern => { try { if (on && navigator.vibrate) navigator.vibrate(pattern); } catch {} };
 // Right answers in a row climb this scale.
 const SCALE = [392, 440, 493.9, 587.3, 659.3, 784, 880, 987.8, 1174.7, 1318.5];
-function right(run = 1) { const i = Math.min(run, SCALE.length - 1); play([[SCALE[i - 1] || SCALE[0], 0, .16, .4], [SCALE[i], .085, .2, .8]]); buzz(12); }
+function right(run = 1) { const i = Math.min(run, SCALE.length - 1); play([[SCALE[i - 1] || SCALE[0], 0, .16, .4], [SCALE[i], .085, .2, .8]]); buzz(12); if (run > 2) shoot(); }
 function miss() { play([[196, 0, .16, .45]]); buzz([10, 50, 10]); }
-function finish() { play([196, 293.7, 392, 493.9, 587.3, 784].map((hz, i) => [hz, i * .055, .15, 1.7])); buzz([15, 60, 30]); }
+function finish() { play([196, 293.7, 392, 493.9, 587.3, 784].map((hz, i) => [hz, i * .055, .15, 1.7])); buzz([15, 60, 30]); shoot(4); }
 
 const soundButtons = () => document.querySelectorAll('[data-sound]').forEach(button => { button.setAttribute('aria-pressed', on); button.title = on ? 'Turn sounds off' : 'Turn sounds on'; });
 document.addEventListener('click', event => {
@@ -81,6 +81,15 @@ function confetti(pieces = 90) {
     }
     requestAnimationFrame(draw);
   });
+}
+/* ---------- shooting stars, in the starry night look only ---------- */
+function shoot(stars = 1) {
+  if (calm.matches || document.documentElement.dataset.theme !== 'dark') return;
+  for (let i = 0; i < stars; i++) {
+    const star = document.createElement('i'); star.className = 'shooting';
+    star.style.cssText = `top:${4 + Math.random() * 30}%;left:${35 + Math.random() * 60}%;animation-delay:${i * .28}s`;
+    star.onanimationend = () => star.remove(); document.body.append(star);
+  }
 }
 document.addEventListener('touchstart', () => {}, { passive: true }); // lets buttons look pressed on an iPhone
 return { flags, count, right, miss, finish, confetti };

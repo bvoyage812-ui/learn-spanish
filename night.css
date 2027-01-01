@@ -1,0 +1,69 @@
+/* Starry night: what data-theme="dark" looks like. Loaded last.
+   Deep blue sky, moonlight for the words, lantern yellow for whatever you press next. */
+[data-theme=dark]{--cream:#0e1538;--paper:#1a2350;--ink:#f1f1fb;--muted:#aab4de;--line:#34407a;--soft:#28326a;--field:#222c60;--orange:#ffcb57;--accent-dark:#c48a1c;--hero:#172052;--ok:#1d4f52;--bad:#5c2b4c;--night-ink:#1a2048}
+/* Two layers of the same stars; one of them breathes, so the sky twinkles. */
+[data-theme=dark] body:before,[data-theme=dark] body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(stars.svg?v=13)}
+[data-theme=dark] body:before{background:url(stars.svg?v=13),linear-gradient(#0a1030,#131b48 55%,#25306b)}
+[data-theme=dark] body:after{background-position:430px 310px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.1}to{opacity:.95}}
+[data-theme=dark] .sidebar{background:#121a44}
+
+/* Yellow needs dark words on it. */
+[data-theme=dark] .primary,[data-theme=dark] .brand span,[data-theme=dark] .lab-tabs button.on,[data-theme=dark] .wb-chips button.on,[data-theme=dark] .level.selected .lesson-list button.is-next{color:var(--night-ink)}
+[data-theme=dark] .level.selected,[data-theme=dark] .curriculum-card.selected{box-shadow:0 0 26px #ffcb5726}
+[data-theme=dark] .pill,[data-theme=dark] .course-top b{background:#453d62;color:#ffd987}
+[data-theme=dark] .level-tag,[data-theme=dark] .word-label,[data-theme=dark] .eyebrow,[data-theme=dark] .greeting p,[data-theme=dark] .wb-meta,[data-theme=dark] .level-foot,[data-theme=dark] .course-top,[data-theme=dark] .curriculum-note,[data-theme=dark] .mini-progress{color:var(--muted)}
+[data-theme=dark] .reset-button,[data-theme=dark] .reset-button:hover{color:#ffb3a4}
+[data-theme=dark] .course-button:hover{color:#ffe3a1}
+[data-theme=dark] .check{background:#1d4f52;color:#9fe5c6}[data-theme=dark] .level.done .level-foot strong{color:#8edbb9}
+[data-theme=dark] .toast{background:#f1f1fb;color:#1a2048;border:0}
+[data-theme=dark] .dict-out.good{color:#9fe5c6}[data-theme=dark] .dict-out.bad{color:#ffb3a4}
+[data-theme=dark] .metric-icon{color:var(--orange)}[data-theme=dark] .mini-progress i{background:var(--orange)}
+[data-theme=dark] .curriculum-card li:before{background:var(--orange)}
+[data-theme=dark] .dialect button[aria-pressed=true]{background:var(--soft);color:var(--orange)}
+
+/* The home picture at night */
+.swirls{display:none}
+[data-theme=dark] .hero{border:1px solid var(--line)}
+[data-theme=dark] .hero .eyebrow,[data-theme=dark] .hero-copy>p{color:#c3cbee}
+[data-theme=dark] .hero h2 em{color:#ffcb57}
+[data-theme=dark] .hero-visual{background:url(stars.svg?v=13) -60px -40px,linear-gradient(160deg,#16226a,#2f55a8 70%,#5b86c9)}
+[data-theme=dark] .swirls{display:block;position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#a9cdf5;stroke-width:5;stroke-linecap:round;stroke-dasharray:22 9;opacity:.38}
+[data-theme=dark] .swirls path:nth-child(2){stroke:#ffe19a;stroke-width:3.5;stroke-dasharray:15 10}
+[data-theme=dark] .sun{width:84px;height:84px;top:66px;right:16%;background:#ffe7a3;box-shadow:0 0 0 13px #ffdf8a55,0 0 0 29px #ffdf8a2e,0 0 70px 30px #ffdf8a55}
+[data-theme=dark] .arch,[data-theme=dark] .cloud{display:none}
+[data-theme=dark] .hill-one{background:#1b2a63}[data-theme=dark] .hill-two{background:#111a47}
+[data-theme=dark] .leaf,[data-theme=dark] .leaf-two{color:#0d1439}
+[data-theme=dark] .travel-card{background:#ffe7a3;color:#1a2048;box-shadow:0 0 34px #ffdf8a66}[data-theme=dark] .travel-card small{color:#4b4a63}[data-theme=dark] .travel-card span{color:#b06a12}
+[data-theme=dark] .hero-visual .flags{color:#dfe6ff}[data-theme=dark] .hero-visual .flags .todo{fill:#dfe6ff;opacity:.28}
+
+/* Each level has its own hour of the night. */
+[data-theme=dark] .level-art{background:url(stars.svg?v=13) var(--at,0 0),var(--sky-tint)}
+[data-theme=dark] .orange-art{--sky-tint:linear-gradient(#3a2f74,#b0607a);color:#ffe3b0}
+[data-theme=dark] .pink-art{--at:-200px -90px;--sky-tint:linear-gradient(#33276b,#8a4a93);color:#ffd6ea}
+[data-theme=dark] .blue-art{--at:-380px -240px;--sky-tint:linear-gradient(#17306f,#2f7f9c);color:#d5f5f7}
+[data-theme=dark] .green-art{--at:-90px -420px;--sky-tint:linear-gradient(#12315f,#2c7a6b);color:#d5f7dd}
+[data-theme=dark] .purple-art{--at:-610px -130px;--sky-tint:linear-gradient(#1e1f63,#5c4bb0);color:#e4dcff}
+[data-theme=dark] .sand-art{--at:-520px -560px;--sky-tint:linear-gradient(#0f1747,#3a4a92);color:#ffe7a3}
+[data-theme=dark] .level-art .flags .todo{opacity:.2}
+
+/* Inside a lesson */
+[data-theme=dark] .modal{background:#060a22cc}
+[data-theme=dark] .lesson-card{background:url(stars.svg?v=13) -150px -30px,linear-gradient(#10183f,#1b2558 60%,#2d3a7c);border:1px solid var(--line)}
+[data-theme=dark] .lesson-card .flags .todo{opacity:.17}
+[data-theme=dark] .lesson-card .flag.hit{filter:drop-shadow(0 0 5px var(--c))}
+[data-theme=dark] .lesson-symbol{background:#ffe7a3;color:#1a2048;box-shadow:0 0 0 8px #ffdf8a1f,0 0 44px #ffdf8a4d}
+[data-theme=dark] .lesson-card .answers button{background:#222c60;border-color:#46539a}
+[data-theme=dark] .answers button:hover:not(.correct):not(.wrong){background:#222c60!important}
+[data-theme=dark] .lesson-card .answers button.correct{background:#1d4f52;border-color:#5fc79c}
+[data-theme=dark] .lesson-card .answers button.wrong{background:#5c2b4c;border-color:#f08a86}
+[data-theme=dark] .lesson-card .answers button.correct:after,[data-theme=dark] .lesson-card .feedback b{color:#9fe5c6}
+[data-theme=dark] .lesson-card .answers button.wrong:after,[data-theme=dark] .lesson-card .feedback.missed b{color:#ffb3a4}
+[data-theme=dark] .lesson-card .feedback,[data-theme=dark] .lesson-card .feedback.missed{color:var(--ink)}
+[data-theme=dark] .lesson-card .done-body h2{color:#ffe7a3;text-shadow:0 0 34px #ffdf8a66}
+[data-theme=dark] .done-body p:not(.done-score),[data-theme=dark] .lesson-head p,[data-theme=dark] .lesson-head button,[data-theme=dark] .quiet-btn{color:#c3cbee}
+@media(max-width:580px){[data-theme=dark] .hero-visual .sun{width:58px;height:58px;top:54px;right:13%}[data-theme=dark] .lesson-card{border:0}}
+
+/* A shooting star for three or more right in a row, and when a lesson ends. */
+.shooting{position:fixed;z-index:29;width:150px;height:2px;border-radius:2px;pointer-events:none;opacity:0;background:linear-gradient(90deg,#fff,#ffe7a3 20%,transparent);animation:shoot .95s ease-in}
+@keyframes shoot{0%{opacity:0;transform:rotate(-28deg) translateX(0) scaleX(.2)}20%{opacity:1}100%{opacity:0;transform:rotate(-28deg) translateX(-70vmax) scaleX(1.2)}}

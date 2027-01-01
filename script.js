@@ -166,7 +166,7 @@ function answer(button, correct) {
     title.textContent = spanish; title.lang = 'es'; detail = run > 2 ? `${english} ${run} right in a row.` : english; feel.right(run);
   } else {
     buttons.find(item => item.textContent === correct).classList.add('correct');
-    title.textContent = 'Not quite'; detail = `The answer is “${correct}”.`; feel.miss();
+    title.textContent = 'Not quite'; detail = `The answer is “${correct}”${/[.!?]$/.test(correct) ? '' : '.'}`; feel.miss();
   }
   feedback.replaceChildren(title, detail); feedback.classList.toggle('missed', !right);
   document.querySelector('#verdict').classList.add('show'); drawFlags({ fresh: step });

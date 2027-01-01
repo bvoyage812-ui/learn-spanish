@@ -868,14 +868,15 @@ let light = 'classic', dark = false;
 function applyTheme() {
   const v = dark ? 'dark' : light;
   v === 'classic' ? document.documentElement.removeAttribute('data-theme') : document.documentElement.setAttribute('data-theme', v);
-  $('#themeBtn').setAttribute('aria-pressed', dark); $('#themeBtn').textContent = dark ? '☀' : '◐';
+  $('#themeBtn').setAttribute('aria-pressed', dark); $('#themeBtn').textContent = dark ? '☀' : '☾'; $('#themeBtn').title = dark ? 'Light mode' : 'Starry night';
+  $('meta[name=theme-color]').content = { dark: '#0e1538', ocean: '#f1f7f9', lavender: '#f6f3fb' }[v] || '#fbf8f1';
 }
-$('#themeBtn').onclick = async () => { dark = !dark; applyTheme(); await store.set('dark', dark); notify(dark ? 'Dark mode on' : 'Light mode on'); };
+$('#themeBtn').onclick = async () => { dark = !dark; applyTheme(); await store.set('dark', dark); notify(dark ? 'Starry night on' : 'Light mode on'); };
 $('#paletteBtn').onclick = async () => {
   const n = LIGHT[(LIGHT.findIndex(x => x[0] === light) + 1) % LIGHT.length];
   light = n[0]; dark = false; applyTheme(); await store.set('theme', light); await store.set('dark', false); notify(`Theme: ${n[1]}`);
 };
-async function loadTheme() { const t = await store.get('theme', 'classic'); light = LIGHT.some(x => x[0] === t) ? t : 'classic'; dark = await store.get('dark', false); applyTheme(); }
+async function loadTheme() { const t = await store.get('theme', 'classic'); light = LIGHT.some(x => x[0] === t) ? t : 'classic'; dark = await store.get('dark', true); applyTheme(); }
 loadTheme();
 // Progress has arrived from another device.
 document.addEventListener('hola:synced', () => { loadState(); loadTheme(); });
