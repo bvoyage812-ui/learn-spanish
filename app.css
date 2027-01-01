@@ -1,0 +1,21 @@
+/* The Home Screen app: room for the iPhone's notch and bottom bar, and the two windows that help set it up. */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.sidebar{padding-top:calc(34px + env(safe-area-inset-top));padding-bottom:calc(34px + env(safe-area-inset-bottom));padding-left:calc(22px + env(safe-area-inset-left))}
+.menu-close{top:calc(10px + env(safe-area-inset-top))}
+@media(max-width:580px){
+  .lesson-card{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+.app-welcome{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 18px}
+.app-welcome div:first-child{flex:1 1 240px}
+.app-welcome h2{font:600 22px/1.2 Fraunces,serif;letter-spacing:-.5px;margin:0 0 5px}
+.app-welcome p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.app-welcome .primary{margin:0;min-height:46px}
+.app-welcome .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.app-welcome .name-link,#appModal .name-link{min-height:44px}
+.app-steps{list-style:none;counter-reset:step;margin:18px 0 0;padding:0;text-align:left;display:grid;gap:16px}
+.app-steps li{counter-increment:step;position:relative;padding-left:40px;font-size:15px;line-height:1.45}
+.app-steps li:before{content:counter(step);position:absolute;left:0;top:-3px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft,#f7e5dc);color:var(--ink);font-weight:700;font-size:14px}
+.app-steps small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.app-steps svg{width:19px;height:19px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app-steps .ghost-btn{display:block;margin-top:9px;min-height:44px;font-size:14px}

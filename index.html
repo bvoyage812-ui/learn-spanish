@@ -2,23 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Hola | Learn Spanish</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
-    <meta name="theme-color" content="#fbf8f1" />
+    <meta name="theme-color" content="#0e1538" />
+    <!-- Lets a phone put the site on its Home Screen as an app. sw.js keeps a copy for offline use. -->
+    <link rel="manifest" href="manifest.webmanifest?v=15" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png?v=15" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png?v=15" />
+    <meta name="apple-mobile-web-app-title" content="Hola" />
     <!-- Starry night became the look of the site at version 13. Everyone starts there once; the ☀ button goes back to light and is remembered. The wheat field became the light look at version 14, in the same way. -->
     <script>try{if(!localStorage.getItem("hola:night")){localStorage.setItem("hola:night","1");localStorage.setItem("hola:dark","true")}if(!localStorage.getItem("hola:wheat")){localStorage.setItem("hola:wheat","1");localStorage.setItem("hola:theme",'"wheat"')}}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
     <script>try{var d=JSON.parse(localStorage.getItem("hola:dark")),t=JSON.parse(localStorage.getItem("hola:theme"));var v=d?"dark":t==="classic"?"":t==="ocean"||t==="lavender"?t:"wheat";if(v)document.documentElement.setAttribute("data-theme",v)}catch(e){}</script>
     <!-- Each page has its own address (#practice, #words...). Anything marked data-on shows only on the pages it names. See pages.js. -->
     <script>(function(){var h=location.hash.slice(1);document.documentElement.setAttribute("data-page",/^(levels|roadmap|practice|sounds|verbs|quiz|review|words)$/.test(h)?h:"home")})()</script>
     <!-- When a file below changes, raise its number so browsers fetch the new copy. -->
-    <link rel="stylesheet" href="style.css?v=14" />
-    <link rel="stylesheet" href="features.css?v=14" />
-    <link rel="stylesheet" href="feel.css?v=14" />
-    <link rel="stylesheet" href="night.css?v=14" />
-    <link rel="stylesheet" href="wheat.css?v=14" />
+    <link rel="stylesheet" href="fonts.css?v=15" />
+    <link rel="stylesheet" href="style.css?v=15" />
+    <link rel="stylesheet" href="features.css?v=15" />
+    <link rel="stylesheet" href="feel.css?v=15" />
+    <link rel="stylesheet" href="night.css?v=15" />
+    <link rel="stylesheet" href="wheat.css?v=15" />
+    <link rel="stylesheet" href="app.css?v=15" />
   </head>
   <body>
     <div class="menu-shade" id="menuShade"></div>
@@ -47,6 +51,11 @@
         <div class="header-actions"><button id="paletteBtn" aria-label="Change color theme" title="Change color theme">🎨</button><button id="themeBtn" aria-label="Toggle dark mode" title="Dark mode" aria-pressed="false">◐</button><button class="help" id="helpBtn" aria-label="Help">?</button></div>
       </header>
 
+      <section class="app-welcome" id="appWelcome" data-on="home" aria-labelledby="welcomeTitle" hidden>
+        <div><h2 id="welcomeTitle">Already started in Safari?</h2><p>This app keeps its own progress. Copy your progress in Safari, then paste it here once.</p></div>
+        <div class="row"><button class="primary" id="pasteProgress" type="button">Paste my progress</button><button class="name-link" id="startFresh" type="button">Start fresh</button></div>
+      </section>
+
       <section class="hero" data-on="home">
         <div class="hero-copy">
           <div class="eyebrow">YOUR DAILY SPANISH</div>
@@ -70,6 +79,7 @@
       </nav>
 
       <div class="save-bar" data-on="home"><p>Learning on your phone too?</p><button class="ghost-btn" id="shareBtn" type="button">Email my progress to myself</button></div>
+      <div class="save-bar" id="appBar" data-on="home" hidden><p>Want this on your Home Screen?</p><button class="ghost-btn" id="appBtn" type="button">Get the app</button></div>
 
       <section class="progress-row" data-on="home" aria-label="Learning progress">
         <div class="metric"><span class="metric-icon orange">◒</span><div><small>Current level</small><strong id="levelName">A1 · Explorer</strong></div></div>
@@ -161,17 +171,24 @@
     </div></div>
     <div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameTitle" aria-hidden="true"><form class="modal-card" id="nameForm"><button class="close" id="closeName" type="button" aria-label="Close">×</button><h2 id="nameTitle">¿Cómo te llamas?</h2><p class="note">What should we call you? It’s only used on this page.</p><input class="name-input" id="nameInput" maxlength="24" autocomplete="given-name" aria-label="Your name" placeholder="Your name"><button class="primary" type="submit">Save</button></form></div>
     <div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" aria-hidden="true"><div class="modal-card"><button class="close" id="closeShare" type="button" aria-label="Close">×</button><h2 id="shareTitle">Take your progress with you</h2><p class="note">Email this link to yourself, then open it on your other phone or computer. Your progress will be there.</p><a class="primary" id="mailGmail" target="_blank" rel="noopener">Open Gmail <span>→</span></a><p class="share-more"><a class="name-link" id="mailOther">Use another email app</a><button class="name-link" id="copyLink" type="button">Copy the link</button></p><form id="pasteForm"><label for="pasteLink">Got a link already? Paste it here.</label><input class="name-input" id="pasteLink" autocomplete="off" spellcheck="false" placeholder="Paste your link"><button class="ghost-btn" type="submit">Bring in my progress</button></form></div></div>
+    <div class="modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="appTitle" aria-hidden="true"><div class="modal-card"><button class="close" id="closeApp" type="button" aria-label="Close">×</button><h2 id="appTitle">Put Hola on your Home Screen</h2><ol class="app-steps">
+      <li id="stepCopy">Copy your progress, so the app can pick it up.<button class="ghost-btn" id="copyForApp" type="button">Copy my progress</button></li>
+      <li data-ios>In Safari, tap Share <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 6.500L12 3l4 3.500M7 10H5v11h14V10h-2"/></svg><small>Don’t see it? Tap ••• next to the address first.</small></li>
+      <li data-ios>Choose <b>Add to Home Screen</b>, then <b>Add</b>.<small>It may be further down the list. If you see “Open as Web App”, leave it on.</small></li>
+      <li data-android>Open your browser’s menu ⋮ and choose <b>Add to Home screen</b> or <b>Install app</b>.</li>
+      <li>Open <b>Hola</b> from your Home Screen<span id="stepPaste"> and tap <b>Paste my progress</b></span>.</li>
+    </ol></div></div>
     <div class="toast" id="toast" role="status"></div>
     <style>
       .curriculum{margin-top:52px}.curriculum .section-head{margin-bottom:18px}.curriculum-actions{display:flex;align-items:center;gap:12px}.curriculum-note{font-size:12px;color:#7b847e;font-weight:700}.reset-button{border:1px solid #dfd6c9;border-radius:8px;background:var(--paper);color:#a14e36;padding:8px 10px;font:700 11px "DM Sans";cursor:pointer}.reset-button:hover{background:#fff1eb}.curriculum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.curriculum-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;min-height:400px;transition:transform .2s,box-shadow .2s}.curriculum-card:hover{transform:translateY(-3px);box-shadow:0 9px 23px #34463c12}.curriculum-card.featured{border:2px solid #e78465;padding:21px;box-shadow:0 4px 14px #e4815d16}.course-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1px;font-weight:700;color:#777f7a}.course-top b{font-size:9px;letter-spacing:.6px;border-radius:10px;background:#f7e5dc;color:#c65d3b;padding:5px 7px}.curriculum-card h3{font:600 24px Fraunces,serif;letter-spacing:-.6px;margin:22px 0 8px}.curriculum-card>p{font-size:13px;line-height:1.45;color:var(--muted);margin:0 0 17px}.curriculum-card ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}.curriculum-card li{font-size:12px;line-height:1.35;padding-left:18px;position:relative}.curriculum-card li:before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:50%;background:#ef9a5d}.curriculum-card.featured li:before{background:#d46a52}.course-button{margin-top:auto;align-self:flex-start;border:0;background:transparent;color:#c85c3a;padding:0;font:700 12px "DM Sans";cursor:pointer}.course-button span{font-size:17px;margin-left:7px}.course-button:hover{color:#8f3f28}@media(max-width:850px){.curriculum-grid{grid-template-columns:1fr}.curriculum-card{min-height:0}}@media(max-width:580px){.curriculum{margin-top:35px}.curriculum-actions{align-items:flex-end;flex-direction:column;gap:7px}.curriculum-card h3{font-size:22px}}
       .level{cursor:pointer;transition:transform .2s,box-shadow .2s}.level:hover{transform:translateY(-3px);box-shadow:0 8px 17px #3c493d16}.answers button.wrong{border-color:#e57a63;background:#fff0ec}.next-question{margin-top:4px}.toast{position:fixed;right:25px;bottom:25px;background:#273f36;color:#fff;padding:13px 17px;border-radius:9px;box-shadow:0 8px 24px #1c322a33;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:20;font-size:13px}.toast.show{opacity:1;transform:none}
     </style>
-    <script src="lessons.js?v=14" charset="utf-8"></script>
-    <script src="more-lessons.js?v=14" charset="utf-8"></script>
-    <script src="feel.js?v=14" charset="utf-8"></script>
-    <script src="script.js?v=14" charset="utf-8"></script>
-    <script src="features.js?v=14" charset="utf-8"></script>
-    <script src="pages.js?v=14" charset="utf-8"></script>
-    <script src="share.js?v=14" charset="utf-8"></script>
+    <script src="lessons.js?v=15" charset="utf-8"></script>
+    <script src="more-lessons.js?v=15" charset="utf-8"></script>
+    <script src="feel.js?v=15" charset="utf-8"></script>
+    <script src="script.js?v=15" charset="utf-8"></script>
+    <script src="features.js?v=15" charset="utf-8"></script>
+    <script src="pages.js?v=15" charset="utf-8"></script>
+    <script src="share.js?v=15" charset="utf-8"></script>
   </body>
 </html>

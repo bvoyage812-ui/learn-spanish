@@ -20,7 +20,7 @@ function loadWordList() {
   if (!wordListPromise) {
     wordListPromise = new Promise((resolve, reject) => {
       const tag = document.createElement('script');
-      tag.src = 'words.js'; tag.charset = 'utf-8'; tag.onload = resolve; tag.onerror = reject;
+      tag.src = 'words.js?v=1'; tag.charset = 'utf-8'; tag.onload = resolve; tag.onerror = reject;
       document.head.append(tag);
     }).then(() => {
       // Each entry starts with one digit or capital: how many letters it shares with the word before it.

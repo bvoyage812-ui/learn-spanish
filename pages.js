@@ -49,5 +49,9 @@ async function checkForUpdate() {
   } catch {} // offline: keep going with this copy
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
-addEventListener('load', checkForUpdate);
+addEventListener('load', () => {
+  checkForUpdate();
+  // Keeps a copy of this version on the device, so the site also opens without internet. See sw.js.
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js?v=' + mine, { updateViaCache: 'none' }).catch(console.warn);
+});
 })();

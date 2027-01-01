@@ -51,6 +51,8 @@ function merge(a, b) {
   return out;
 }
 
+const isBlank = s => !s.draft && !s.progress.some(Boolean) && !Object.keys(s.cards || {}).length;
+
 /* ---------- the link ---------- */
 const through = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
 async function pack(state) {
@@ -68,7 +70,10 @@ async function unpack(code) {
 }
 const codeIn = text => (text.match(/#p=([\w-]+)/) || [])[1];
 async function bringIn(code) {
-  try { writeLocal(merge(readLocal(), await unpack(code))); }
+  try {
+    const here = readLocal(); if (isBlank(here)) here.savedAt = 0; // a new device must not count as the newer copy
+    writeLocal(merge(here, await unpack(code)));
+  }
   catch (error) { console.warn(error); notify('That link didn’t work. Copy the whole link from your email and try again.'); return false; }
   document.dispatchEvent(new Event('hola:synced'));
   notify('Your progress is here! Pick up where you left off.');
@@ -83,9 +88,10 @@ async function openedFromLink() {
 /* ---------- the window ---------- */
 const box = $('#shareModal'), paste = $('#pasteLink'); let link = '';
 function setBox(open) { box.classList.toggle('open', open); box.setAttribute('aria-hidden', !open); if (!open) $('#shareBtn').focus({ preventScroll: true }); }
+const makeLink = async () => `${location.protocol === 'file:' ? 'https://bvoyage812-ui.github.io/learn-spanish/' : location.origin + location.pathname}#p=${await pack(readLocal())}`;
 $('#shareBtn').onclick = async () => {
-  link = `${location.protocol === 'file:' ? 'https://bvoyage812-ui.github.io/learn-spanish/' : location.origin + location.pathname}#p=${await pack(readLocal())}`;
-  const subject = encodeURIComponent('My Spanish progress'), body = encodeURIComponent(`Open this link on your other phone or computer to continue there:\n\n${link}\n\nPoco a poco!`);
+  link = await makeLink();
+  const subject = encodeURIComponent('My Spanish progress'), body = encodeURIComponent(`Open this link on your other phone or computer to continue there:\n\n${link}\n\nFor the Hola app on your Home Screen: copy the link, then in the app tap “Email my progress to myself” and paste it at the bottom.\n\nPoco a poco!`);
   $('#mailGmail').href = `https://mail.google.com/mail/?view=cm&fs=1&su=${subject}&body=${body}`;
   $('#mailOther').href = `mailto:?subject=${subject}&body=${body}`;
   paste.value = ''; setBox(true); $('#mailGmail').focus();
@@ -101,6 +107,46 @@ $('#pasteForm').onsubmit = async event => {
 $('#closeShare').onclick = () => setBox(false);
 box.onclick = event => { if (event.target === box) setBox(false); };
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && box.classList.contains('open')) setBox(false); });
+
+/* ---------- the Home Screen app ----------
+   An iPhone keeps the app's storage apart from Safari's, and an emailed link opens in Safari.
+   So progress goes into the app by copy and paste: copied in Safari, pasted once in the app. */
+const inApp = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/.test(navigator.userAgent);
+const appBox = $('#appModal'), welcome = $('#appWelcome'); let appLink = '';
+function setAppBox(open) { appBox.classList.toggle('open', open); appBox.setAttribute('aria-hidden', !open); open ? $('#closeApp').focus() : $('#appBtn').focus({ preventScroll: true }); }
+$('#appBar').hidden = inApp || !(isIOS || isAndroid);
+document.querySelectorAll('[data-ios]').forEach(step => { step.hidden = !isIOS; });
+document.querySelectorAll('[data-android]').forEach(step => { step.hidden = isIOS; });
+$('#appBtn').onclick = async () => {
+  const blank = isBlank(readLocal()); appLink = await makeLink(); // made now, because Safari only allows copying straight after a tap
+  $('#stepCopy').hidden = $('#stepPaste').hidden = blank; $('#copyForApp').textContent = 'Copy my progress';
+  setAppBox(true);
+};
+$('#copyForApp').onclick = async () => {
+  try { await navigator.clipboard.writeText(appLink); $('#copyForApp').textContent = 'Copied ✓'; }
+  catch { notify('Copying didn’t work. Use “Email my progress to myself” instead.'); }
+};
+$('#closeApp').onclick = () => setAppBox(false);
+appBox.onclick = event => { if (event.target === appBox) setAppBox(false); };
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && appBox.classList.contains('open')) setAppBox(false); });
+
+const welcomed = () => { welcome.hidden = true; try { localStorage.setItem('hola:welcomed', '1'); } catch {} };
+if (inApp) {
+  navigator.storage?.persist?.().catch(() => {}); // asks the phone not to clear it when space runs low
+  let seen = null; try { seen = localStorage.getItem('hola:welcomed'); } catch {}
+  welcome.hidden = !!seen || !isBlank(readLocal());
+  document.addEventListener('hola:synced', welcomed);
+}
+$('#startFresh').onclick = welcomed;
+$('#pasteProgress').onclick = async () => {
+  let text = ''; try { text = await navigator.clipboard.readText(); } catch {}
+  const code = codeIn(text); if (code) { await bringIn(code); return; }
+  await $('#shareBtn').onclick(); paste.focus(); // no permission, or something else was copied: paste by hand
+  notify('Copy your progress in Safari first, then paste it here.');
+};
+
 addEventListener('hashchange', openedFromLink);
 openedFromLink();
 })();
