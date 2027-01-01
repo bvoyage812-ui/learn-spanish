@@ -1,0 +1,125 @@
+/* The feel of doing a lesson: paper flags, buttons that press down, the answer panel and the finish.
+   Loaded last. Theme colors come from features.css; the values after the commas are for Classic. */
+
+/* ---------- papel picado flags (drawn by feel.js) ---------- */
+.flags svg{display:block;width:100%;height:auto;overflow:visible}
+.flags .string{fill:none;stroke:currentColor;stroke-width:1.3;opacity:.45}
+.flag{transform-origin:0 0}
+.flag.hit{fill:var(--c)}
+.flag.miss{fill:var(--paper);stroke:currentColor;stroke-width:1;stroke-opacity:.45}
+.flag.todo{fill:currentColor;opacity:.11}
+.flag.hang{animation:hang .95s cubic-bezier(.3,.7,.4,1)}
+.flag.wave{animation:wave .9s ease-in-out both;animation-delay:calc(var(--i)*55ms + .1s)}
+@keyframes hang{0%{transform:translateY(-16px) scaleY(.3)}22%{transform:rotate(17deg)}45%{transform:rotate(-12deg)}66%{transform:rotate(7deg)}84%{transform:rotate(-3deg)}}
+@keyframes wave{0%,100%{transform:none}30%{transform:rotate(-15deg) scaleY(1.06)}65%{transform:rotate(10deg)}}
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+/* ---------- buttons that press down ---------- */
+.primary{transition:transform .07s,box-shadow .07s,filter .15s;min-height:46px}
+.primary:hover{filter:brightness(1.05)}
+.primary:active{transform:translateY(3px);box-shadow:0 0 0 #c84d2b}
+[data-theme] .primary:active{box-shadow:0 0 0 var(--accent-dark)}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mode-grid a:active,.picker-row button:active,.wb-card:active,.ghost-btn:active,.say:active{transform:scale(.975)}
+.picker-row button,.ghost-btn,.say{transition:transform .1s,border-color .15s}
+
+/* ---------- the lesson ---------- */
+#lessonModal{padding:20px}
+.lesson-card{width:min(540px,100%);padding:20px 28px 28px;min-height:min(690px,calc(100dvh - 40px));display:flex;flex-direction:column}
+.modal.open .lesson-card{animation:arrive .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes arrive{from{transform:translateY(26px);opacity:0}}
+.lesson-head{display:flex;justify-content:space-between;align-items:center;margin:0 -12px}
+.lesson-head p{margin:0;font-size:13px;font-weight:600;color:var(--muted)}
+.lesson-head button{position:static;width:44px;height:44px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;border-radius:12px;font-size:26px;line-height:1}
+.lesson-head svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sound-toggle .off,.sound-toggle[aria-pressed=false] .on{display:none}.sound-toggle[aria-pressed=false] .off{display:inline}
+.lesson-card .flags{margin:4px -12px 0}
+#quizView,#doneView{flex:1;display:flex;flex-direction:column}
+.ask{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 0}
+.ask.fresh{animation:turn .26s cubic-bezier(.2,.8,.3,1)}
+@keyframes turn{from{transform:translateX(22px);opacity:0}}
+.lesson-card .lesson-symbol{margin:0 auto 18px;font-size:34px;padding:22px 28px;border-radius:16px}
+.lesson-card h2{letter-spacing:-.6px;line-height:1.2;text-wrap:balance}
+.lesson-card .answers{margin-top:24px;gap:12px}
+.lesson-card .answers button{position:relative;min-height:56px;padding:13px 44px;font-size:16px;border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;transition:transform .07s,border-width .07s,margin .07s,opacity .2s;color:var(--ink)}
+.lesson-card .answers button:active:enabled{transform:translateY(3px);border-bottom-width:2px;margin-bottom:3px}
+.lesson-card .answers button:disabled{cursor:default;opacity:.5}
+.lesson-card .answers button.correct,.lesson-card .answers button.wrong{opacity:1}
+.lesson-card .answers button.correct{background:var(--ok,#e2f3e6);border-color:#3b9a6c}
+.lesson-card .answers button.wrong{background:var(--bad,#fdeae5);border-color:#dd6b53}
+.lesson-card .answers button.correct:after,.lesson-card .answers button.wrong:after{content:"✓";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:700;font-size:18px;color:#2f855a}
+.lesson-card .answers button.wrong:after{content:"✕";color:#c0513a}
+[data-theme=dark] .lesson-card .answers button.correct:after{color:#86c79f}[data-theme=dark] .lesson-card .answers button.wrong:after{color:#f0a07f}
+.answers button.correct.picked{animation:pop .36s cubic-bezier(.3,1.6,.5,1)}
+.answers button.wrong{animation:nudge .32s ease-in-out}
+@keyframes pop{0%{transform:scale(.96)}45%{transform:scale(1.035)}}
+@keyframes nudge{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+
+/* The answer panel keeps its space while empty, so the answers never jump. */
+.verdict{min-height:136px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+.lesson-card .feedback{margin:0;min-height:0;text-align:left;font-size:14px;font-weight:500;line-height:1.4;color:var(--ink)}
+.lesson-card .feedback b{display:block;font:600 22px/1.2 Fraunces,serif;color:#2f7d55}
+.lesson-card .feedback.missed b{color:#b94a33}
+[data-theme=dark] .lesson-card .feedback b{color:#86c79f}[data-theme=dark] .lesson-card .feedback.missed b{color:#f0a07f}
+.verdict.show .feedback{animation:rise .24s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+.lesson-card .primary{width:100%;min-height:54px;font-size:16px;border-radius:14px;margin:0;box-shadow:0 4px 0 #c84d2b}
+[data-theme] .lesson-card .primary{box-shadow:0 4px 0 var(--accent-dark)}
+.lesson-card .primary:active{transform:translateY(4px);box-shadow:none}
+
+/* ---------- finishing ---------- */
+.done-body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 0;gap:10px}
+.lesson-card .done-body h2{font-size:46px;letter-spacing:-1.6px;line-height:1.05}
+.modal.open .done-body h2{animation:pop .5s .1s cubic-bezier(.3,1.6,.5,1) both}
+.done-body p{margin:0;font-size:16px;line-height:1.5;max-width:38ch;color:var(--muted);text-wrap:balance}
+.done-body .done-score{font-size:18px;font-weight:600;color:var(--ink)}
+.again{width:100%;margin-top:14px;text-align:left}
+.again h3{font-size:14px;margin:0 0 8px}
+.again ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.again li{background:var(--soft,#f4eee4);border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.35}
+.again li span{display:block;color:var(--muted);font-size:13px}
+.done-actions{display:grid;gap:8px}
+.quiet-btn{border:0;background:none;min-height:44px;font:700 14px "DM Sans",sans-serif;color:var(--muted);cursor:pointer}
+@media(max-width:580px){
+  #lessonModal{padding:0}
+  .lesson-card{padding:8px 20px 20px;border-radius:0;min-height:100vh;min-height:100dvh;max-height:100vh;max-height:100dvh}
+  .lesson-card .flags{margin:2px -8px 0}
+  .lesson-card .lesson-symbol{font-size:30px}.lesson-card h2{font-size:24px}
+}
+/* Short screens: tighten so an answer and its button fit together. */
+@media(max-height:800px){.lesson-card .lesson-symbol{padding:14px 22px;margin-bottom:12px;font-size:26px}.lesson-card .answers{margin-top:14px;gap:8px}.lesson-card .answers button{min-height:50px;padding-block:9px}.verdict{min-height:118px;gap:8px}.ask{padding:8px 0}}
+
+/* ---------- flags on the other pages ---------- */
+.level-art{position:relative;overflow:hidden;padding-top:26px}
+.level-art .flags{position:absolute;inset:7px 8px auto}
+.level-art .flags .todo{opacity:.16}
+.hero-copy>p{text-wrap:pretty}.hero-visual .flags{position:absolute;inset:18px 12px auto;color:#70411c;z-index:1}
+.hero-visual .flags .todo{fill:#fff8e9;opacity:.6}
+.goal .flags{max-width:330px;margin-top:10px}
+.lesson-list button{font-size:13px;padding:12px 13px;border-radius:10px;transition:transform .07s,box-shadow .07s}
+.level.selected .lesson-list button.is-next{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 3px 0 #c84d2b;margin-bottom:3px}
+[data-theme] .level.selected .lesson-list button.is-next{box-shadow:0 3px 0 var(--accent-dark)}
+.level.selected .lesson-list button.is-next:active{transform:translateY(3px);box-shadow:none}
+.lesson-list button.is-done:active{transform:scale(.98)}
+
+/* On a phone the picture sits under the words instead of showing faintly through them. */
+@media(max-width:580px){
+  .hero{flex-direction:column;min-height:0}
+  .hero-copy{padding:28px 24px 26px}
+  .hero-visual{position:relative;width:100%;height:190px;opacity:1}
+  .hero-visual .flags{inset:12px 10px auto}
+  .hero-visual .sun{width:120px;height:120px;top:44px}.hero-visual .arch{width:150px;height:200px;border-width:14px}
+}
+
+/* ---------- typed quiz and review ---------- */
+.ans-row input{font-size:16px}
+.fb.good,.fb.near,.fb.bad{font-size:15px;line-height:1.4;padding:13px 16px;border-radius:12px;margin:16px 0 14px;animation:rise .24s cubic-bezier(.2,.8,.3,1)}
+.fb.good{background:var(--ok,#e2f3e6);color:#2f7d55}.fb.bad{background:var(--bad,#fdeae5);color:#a94430}.fb.near{background:#fdf0d5;color:#855409}
+[data-theme=dark] .fb.good{color:#a5dcb9}[data-theme=dark] .fb.bad{color:#f5bda6}[data-theme=dark] .fb.near{background:#4d4129;color:#f0cd8c}
+
+#doneTitle:focus{outline:none}
+@media(max-width:580px){.quiz-box>.primary{width:100%}}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.primary:focus-visible{outline-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+.profile{font-family:inherit}

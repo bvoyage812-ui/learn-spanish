@@ -11,8 +11,9 @@
     <!-- Each page has its own address (#practice, #words...). Anything marked data-on shows only on the pages it names. See pages.js. -->
     <script>(function(){var h=location.hash.slice(1);document.documentElement.setAttribute("data-page",/^(levels|roadmap|practice|sounds|verbs|quiz|review|words)$/.test(h)?h:"home")})()</script>
     <!-- When a file below changes, raise its number so browsers fetch the new copy. -->
-    <link rel="stylesheet" href="style.css?v=11" />
-    <link rel="stylesheet" href="features.css?v=11" />
+    <link rel="stylesheet" href="style.css?v=12" />
+    <link rel="stylesheet" href="features.css?v=12" />
+    <link rel="stylesheet" href="feel.css?v=12" />
   </head>
   <body>
     <div class="menu-shade" id="menuShade"></div>
@@ -45,12 +46,12 @@
         <div class="hero-copy">
           <div class="eyebrow">YOUR DAILY SPANISH</div>
           <h2>A little every day,<br /><em>un montón</em> over time.</h2>
-          <p>You're building a beautiful habit. Pick up where you left off and make today count.</p>
+          <p id="heroNote"></p>
           <button class="primary" id="continueBtn"><b id="continueLabel">Start your first lesson</b> <span>→</span></button>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
-          <div class="arch"></div><div class="hill hill-one"></div><div class="hill hill-two"></div>
+          <div class="arch"></div><div id="heroFlags"></div><div class="hill hill-one"></div><div class="hill hill-two"></div>
           <div class="leaf leaf-one">❧</div><div class="leaf leaf-two">❧</div>
           <div class="travel-card"><span>✦</span><strong>¡Vamos!</strong><small>Let's go!</small></div>
         </div>
@@ -81,12 +82,12 @@
         <button type="button"><b>C2</b><small>Almost like a native</small></button>
       </div></div>
       <section class="levels-grid" data-on="levels">
-        <article class="level selected"><div class="level-top"><span class="level-tag">A1 · BEGINNER</span><span class="level-badge"></span></div><div class="level-art orange-art">¡Hola!</div><h3>First steps</h3><p>Greetings, introductions &amp; basics</p><div class="bar"><span></span></div><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
-        <article class="level"><div class="level-top"><span class="level-tag">A2 · ELEMENTARY</span><span class="level-badge"></span></div><div class="level-art pink-art">¿Cómo<br/>estás?</div><h3>Everyday you</h3><p>People, routines &amp; conversations</p><div class="bar"><span></span></div><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
-        <article class="level"><div class="level-top"><span class="level-tag">B1 · INTERMEDIATE</span><span class="level-badge"></span></div><div class="level-art blue-art">Mi mundo</div><h3>Your world</h3><p>Places, food &amp; getting around</p><div class="bar"><span></span></div><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
-        <article class="level"><div class="level-top"><span class="level-tag">B2 · UPPER INTERMEDIATE</span><span class="level-badge"></span></div><div class="level-art green-art">Yo creo<br/>que…</div><h3>Speak your mind</h3><p>Opinions, news &amp; what might have been</p><div class="bar"><span></span></div><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
-        <article class="level"><div class="level-top"><span class="level-tag">C1 · ADVANCED</span><span class="level-badge"></span></div><div class="level-art purple-art">Es decir…</div><h3>Shades of meaning</h3><p>Precise, formal &amp; nuanced Spanish</p><div class="bar"><span></span></div><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
-        <article class="level"><div class="level-top"><span class="level-tag">C2 · MASTERY</span><span class="level-badge"></span></div><div class="level-art sand-art">¡Qué<br/>chiste!</div><h3>Like a local</h3><p>Proverbs, jokes &amp; regional Spanish</p><div class="bar"><span></span></div><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
+        <article class="level selected"><div class="level-top"><span class="level-tag">A1 · BEGINNER</span><span class="level-badge"></span></div><div class="level-art orange-art"><div class="level-flags"></div><span>¡Hola!</span></div><h3>First steps</h3><p>Greetings, introductions &amp; basics</p><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
+        <article class="level"><div class="level-top"><span class="level-tag">A2 · ELEMENTARY</span><span class="level-badge"></span></div><div class="level-art pink-art"><div class="level-flags"></div><span>¿Cómo<br/>estás?</span></div><h3>Everyday you</h3><p>People, routines &amp; conversations</p><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
+        <article class="level"><div class="level-top"><span class="level-tag">B1 · INTERMEDIATE</span><span class="level-badge"></span></div><div class="level-art blue-art"><div class="level-flags"></div><span>Mi mundo</span></div><h3>Your world</h3><p>Places, food &amp; getting around</p><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
+        <article class="level"><div class="level-top"><span class="level-tag">B2 · UPPER INTERMEDIATE</span><span class="level-badge"></span></div><div class="level-art green-art"><div class="level-flags"></div><span>Yo creo<br/>que…</span></div><h3>Speak your mind</h3><p>Opinions, news &amp; what might have been</p><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
+        <article class="level"><div class="level-top"><span class="level-tag">C1 · ADVANCED</span><span class="level-badge"></span></div><div class="level-art purple-art"><div class="level-flags"></div><span>Es decir…</span></div><h3>Shades of meaning</h3><p>Precise, formal &amp; nuanced Spanish</p><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
+        <article class="level"><div class="level-top"><span class="level-tag">C2 · MASTERY</span><span class="level-badge"></span></div><div class="level-art sand-art"><div class="level-flags"></div><span>¡Qué<br/>chiste!</span></div><h3>Like a local</h3><p>Proverbs, jokes &amp; regional Spanish</p><div class="level-foot"><span class="level-count"></span><strong class="level-state"></strong></div><div class="lesson-list"></div></article>
       </section>
 
       <section class="curriculum" data-on="roadmap" aria-labelledby="curriculum-title">
@@ -116,7 +117,7 @@
         </nav>
         <div class="lab-body" id="labBody" data-on="sounds verbs quiz review"></div>
         <div class="goal-strip" data-on="practice quiz review">
-          <div class="goal"><small>Daily goal</small><strong id="goalText">0 of 10 answers</strong><div class="bar"><span id="goalBar" style="width:0"></span></div></div>
+          <div class="goal"><small>Daily goal</small><strong id="goalText">0 of 10 answers</strong><div id="goalFlags"></div></div>
           <div class="goal"><small>Due for review</small><strong id="goalDue">12 cards</strong></div>
           <div class="goal"><small>This session</small><strong id="goalScore">No quiz yet</strong></div>
         </div>
@@ -141,7 +142,18 @@
       </section>
     </main>
 
-    <div class="modal" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonQuestion" aria-hidden="true"><div class="modal-card"><button class="close" id="closeModal" aria-label="Close">×</button><p class="eyebrow" id="lessonStep"></p><div class="bar"><span id="lessonBar" style="width:0"></span></div><div class="lesson-symbol" id="lessonSymbol"></div><h2 id="lessonQuestion"></h2><div class="answers" id="answers"></div><p class="feedback" id="feedback" aria-live="polite"></p><button class="primary next-question" id="nextQuestion" hidden><b id="nextLabel">Next question</b> <span>→</span></button></div></div>
+    <div class="modal" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lessonQuestion" aria-hidden="true"><div class="modal-card lesson-card">
+      <div class="lesson-head"><button class="close" id="closeModal" type="button" aria-label="Close">×</button><p id="lessonStep"></p><button class="sound-toggle" type="button" data-sound aria-label="Sounds" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></div>
+      <div id="lessonFlags"></div>
+      <div id="quizView">
+        <div class="ask" id="ask"><div class="lesson-symbol" id="lessonSymbol"></div><h2 id="lessonQuestion"></h2><div class="answers" id="answers"></div></div>
+        <div class="verdict" id="verdict"><p class="feedback" id="feedback" aria-live="polite"></p><button class="primary next-question" id="nextQuestion" type="button" hidden><b id="nextLabel">Next question</b></button></div>
+      </div>
+      <div id="doneView" hidden>
+        <div class="done-body"><h2 id="doneTitle" tabindex="-1"></h2><p class="done-score" id="doneScore"></p><p id="doneNote"></p><div class="again" id="again" hidden><h3>Worth another look</h3><ul id="againList"></ul></div></div>
+        <div class="done-actions"><button class="primary" id="doneNext" type="button"></button><button class="quiet-btn" id="doneClose" type="button">Back to the site</button></div>
+      </div>
+    </div></div>
     <div class="modal" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameTitle" aria-hidden="true"><form class="modal-card" id="nameForm"><button class="close" id="closeName" type="button" aria-label="Close">×</button><h2 id="nameTitle">¿Cómo te llamas?</h2><p class="note">What should we call you? It’s only used on this page.</p><input class="name-input" id="nameInput" maxlength="24" autocomplete="given-name" aria-label="Your name" placeholder="Your name"><button class="primary" type="submit">Save</button></form></div>
     <div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" aria-hidden="true"><div class="modal-card"><button class="close" id="closeShare" type="button" aria-label="Close">×</button><h2 id="shareTitle">Take your progress with you</h2><p class="note">Email this link to yourself, then open it on your other phone or computer. Your progress will be there.</p><a class="primary" id="mailGmail" target="_blank" rel="noopener">Open Gmail <span>→</span></a><p class="share-more"><a class="name-link" id="mailOther">Use another email app</a><button class="name-link" id="copyLink" type="button">Copy the link</button></p><form id="pasteForm"><label for="pasteLink">Got a link already? Paste it here.</label><input class="name-input" id="pasteLink" autocomplete="off" spellcheck="false" placeholder="Paste your link"><button class="ghost-btn" type="submit">Bring in my progress</button></form></div></div>
     <div class="toast" id="toast" role="status"></div>
@@ -149,11 +161,12 @@
       .curriculum{margin-top:52px}.curriculum .section-head{margin-bottom:18px}.curriculum-actions{display:flex;align-items:center;gap:12px}.curriculum-note{font-size:12px;color:#7b847e;font-weight:700}.reset-button{border:1px solid #dfd6c9;border-radius:8px;background:var(--paper);color:#a14e36;padding:8px 10px;font:700 11px "DM Sans";cursor:pointer}.reset-button:hover{background:#fff1eb}.curriculum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.curriculum-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;min-height:400px;transition:transform .2s,box-shadow .2s}.curriculum-card:hover{transform:translateY(-3px);box-shadow:0 9px 23px #34463c12}.curriculum-card.featured{border:2px solid #e78465;padding:21px;box-shadow:0 4px 14px #e4815d16}.course-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:1px;font-weight:700;color:#777f7a}.course-top b{font-size:9px;letter-spacing:.6px;border-radius:10px;background:#f7e5dc;color:#c65d3b;padding:5px 7px}.curriculum-card h3{font:600 24px Fraunces,serif;letter-spacing:-.6px;margin:22px 0 8px}.curriculum-card>p{font-size:13px;line-height:1.45;color:var(--muted);margin:0 0 17px}.curriculum-card ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}.curriculum-card li{font-size:12px;line-height:1.35;padding-left:18px;position:relative}.curriculum-card li:before{content:"";position:absolute;left:0;top:5px;width:7px;height:7px;border-radius:50%;background:#ef9a5d}.curriculum-card.featured li:before{background:#d46a52}.course-button{margin-top:auto;align-self:flex-start;border:0;background:transparent;color:#c85c3a;padding:0;font:700 12px "DM Sans";cursor:pointer}.course-button span{font-size:17px;margin-left:7px}.course-button:hover{color:#8f3f28}@media(max-width:850px){.curriculum-grid{grid-template-columns:1fr}.curriculum-card{min-height:0}}@media(max-width:580px){.curriculum{margin-top:35px}.curriculum-actions{align-items:flex-end;flex-direction:column;gap:7px}.curriculum-card h3{font-size:22px}}
       .level{cursor:pointer;transition:transform .2s,box-shadow .2s}.level:hover{transform:translateY(-3px);box-shadow:0 8px 17px #3c493d16}.answers button.wrong{border-color:#e57a63;background:#fff0ec}.next-question{margin-top:4px}.toast{position:fixed;right:25px;bottom:25px;background:#273f36;color:#fff;padding:13px 17px;border-radius:9px;box-shadow:0 8px 24px #1c322a33;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s;z-index:20;font-size:13px}.toast.show{opacity:1;transform:none}
     </style>
-    <script src="lessons.js?v=11" charset="utf-8"></script>
-    <script src="more-lessons.js?v=11" charset="utf-8"></script>
-    <script src="script.js?v=11" charset="utf-8"></script>
-    <script src="features.js?v=11" charset="utf-8"></script>
-    <script src="pages.js?v=11" charset="utf-8"></script>
-    <script src="share.js?v=11" charset="utf-8"></script>
+    <script src="lessons.js?v=12" charset="utf-8"></script>
+    <script src="more-lessons.js?v=12" charset="utf-8"></script>
+    <script src="feel.js?v=12" charset="utf-8"></script>
+    <script src="script.js?v=12" charset="utf-8"></script>
+    <script src="features.js?v=12" charset="utf-8"></script>
+    <script src="pages.js?v=12" charset="utf-8"></script>
+    <script src="share.js?v=12" charset="utf-8"></script>
   </body>
 </html>

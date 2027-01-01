@@ -55,6 +55,7 @@ function loadDraft() {
     const fits = d && LESSONS[d.lesson] && isOpen(d.lesson) && d.practice === isDone(d.lesson) && d.title === LESSONS[d.lesson].title
       && Array.isArray(d.quiz) && d.quiz.length && d.quiz.every(q => Array.isArray(q) && q.length > 3 && q.every(t => typeof t === 'string'))
       && Number.isInteger(d.step) && d.step > 0 && d.step <= d.quiz.length && Number.isInteger(d.score) && d.score >= 0 && d.score <= d.step;
+    if (fits && !(Array.isArray(d.marks) && d.marks.length === d.step)) d.marks = Array(d.step).fill(null);
     return fits ? d : null;
   } catch { return null; }
 }
@@ -72,6 +73,8 @@ function renderPath() {
   const text = (selector, value) => { document.querySelector(selector).textContent = value; };
   text('#completedCount', done);
   text('#totalLessons', TOTAL);
+  feel.count(document.querySelector('#heroFlags'), progress[level], LESSONS_PER_LEVEL, { sag: 26 });
+  text('#heroNote', progress[level] ? `Every lesson hangs a flag. You have ${progress[level]} of ${LESSONS_PER_LEVEL} up in ${LEVELS[level].code}.` : `Every lesson you finish hangs a flag. Fill the string with all ${LESSONS_PER_LEVEL} in ${LEVELS[level].code}.`);
   text('#levelName', `${LEVELS[level].code} · ${LEVELS[level].rank}`);
   text('#profileLevel', `${LEVELS[level].code} · ${LEVELS[level].rank}`);
 
@@ -82,7 +85,7 @@ function renderPath() {
     badge.className = 'level-badge ' + (complete ? 'check' : 'pill');
     badge.textContent = complete ? '✓' : count ? 'IN PROGRESS' : index === level ? 'START HERE' : '';
     badge.hidden = !badge.textContent;
-    card.querySelector('.bar span').style.width = count / LESSONS_PER_LEVEL * 100 + '%';
+    feel.count(card.querySelector('.level-flags'), count, LESSONS_PER_LEVEL, { sag: 16 });
     card.querySelector('.level-count').textContent = `${count} of ${LESSONS_PER_LEVEL} lessons`;
     card.querySelector('.level-state').textContent = complete ? 'Complete' : Math.round(count / LESSONS_PER_LEVEL * 100) + '%';
     const list = card.querySelector('.lesson-list'); list.innerHTML = '';
@@ -124,25 +127,50 @@ function renderPath() {
   text('#continueLabel', resume || (complete ? 'Practice again' : done ? 'Continue lesson' : 'Start your first lesson'));
 }
 
+// Said after a right answer: the phrase and what it means.
+const PRAISE = [['¡Eso es!', 'That’s it!'], ['¡Perfecto!', 'Perfect!'], ['¡Muy bien!', 'Very good!'], ['¡Genial!', 'Great!'], ['¡Así se hace!', 'That’s how it’s done!'], ['¡Excelente!', 'Excellent!'], ['¡Qué bien!', 'How nice!']];
+// marks holds how each answer went: true, false, or null for one saved by an older version of the site.
+let marks = [];
+const runNow = () => { let n = 0; while (n < marks.length && marks[marks.length - 1 - n]) n++; return n; };
+const bestRun = () => marks.reduce(([best, run], ok) => { run = ok ? run + 1 : 0; return [Math.max(best, run), run]; }, [0, 0])[0];
+function drawFlags(options) {
+  const states = quiz.map((_, i) => i >= marks.length ? 'todo' : marks[i] === false ? 'miss' : 'hit');
+  feel.flags(document.querySelector('#lessonFlags'), states, { label: `${marks.length} of ${quiz.length} questions answered`, ...options });
+}
+function showView(done) {
+  document.querySelector('#quizView').hidden = done; document.querySelector('#doneView').hidden = !done;
+  modal.setAttribute('aria-labelledby', done ? 'doneTitle' : 'lessonQuestion');
+  modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); document.querySelector('.lesson-card').scrollTop = 0;
+}
 function render() {
-  const [symbol, question, correct] = quiz[step];
-  document.querySelector('#lessonStep').textContent = `${practiceReplay ? 'PRACTICE · ' : ''}${LEVELS[levelOf(lesson)].code} · LESSON ${lesson % LESSONS_PER_LEVEL + 1} · QUESTION ${step + 1} OF ${quiz.length}`;
-  document.querySelector('#lessonBar').style.width = step / quiz.length * 100 + '%';
+  const [symbol, question, correct] = quiz[step], ask = document.querySelector('#ask');
+  document.querySelector('#lessonStep').textContent = `${practiceReplay ? 'Practice, question' : 'Question'} ${step + 1} of ${quiz.length}`;
+  drawFlags();
   document.querySelector('#lessonSymbol').textContent = symbol;
   document.querySelector('#lessonQuestion').textContent = question;
   document.querySelector('#feedback').textContent = '';
+  document.querySelector('#verdict').classList.remove('show');
   document.querySelector('#nextQuestion').hidden = true;
   document.querySelector('#nextLabel').textContent = step + 1 < quiz.length ? 'Next question' : 'Finish lesson';
   const answers = document.querySelector('#answers'); answers.innerHTML = '';
-  shuffled(quiz[step].slice(2)).forEach(option => { const button = document.createElement('button'); button.textContent = option; button.onclick = () => answer(button, correct); answers.append(button); });
+  shuffled(quiz[step].slice(2)).forEach(option => { const button = document.createElement('button'); button.type = 'button'; button.textContent = option; button.onclick = () => answer(button, correct); answers.append(button); });
+  ask.classList.remove('fresh'); void ask.offsetWidth; ask.classList.add('fresh'); // slides in again for each question
+  document.querySelector('.lesson-card').scrollTop = 0;
 }
 function answer(button, correct) {
   const buttons = [...document.querySelectorAll('.answers button')], feedback = document.querySelector('#feedback'); buttons.forEach(item => item.disabled = true);
-  const right = button.textContent === correct;
-  if (right) { score++; button.classList.add('correct'); feedback.textContent = '¡Perfecto! That’s exactly right.'; }
-  else { button.classList.add('wrong'); buttons.find(item => item.textContent === correct).classList.add('correct'); feedback.textContent = 'Not quite. The highlighted answer is correct.'; }
-  feedback.classList.toggle('missed', !right);
-  setDraft({ lesson, title: LESSONS[lesson].title, practice: practiceReplay, quiz, step: step + 1, score });
+  const right = button.textContent === correct, title = document.createElement('b'); let detail;
+  marks.push(right); button.classList.add('picked', right ? 'correct' : 'wrong');
+  if (right) {
+    score++; const run = runNow(), [spanish, english] = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+    title.textContent = spanish; title.lang = 'es'; detail = run > 2 ? `${english} ${run} right in a row.` : english; feel.right(run);
+  } else {
+    buttons.find(item => item.textContent === correct).classList.add('correct');
+    title.textContent = 'Not quite'; detail = `The answer is “${correct}”.`; feel.miss();
+  }
+  feedback.replaceChildren(title, detail); feedback.classList.toggle('missed', !right);
+  document.querySelector('#verdict').classList.add('show'); drawFlags({ fresh: step });
+  setDraft({ lesson, title: LESSONS[lesson].title, practice: practiceReplay, quiz, step: step + 1, score, marks });
   const next = document.querySelector('#nextQuestion'); next.hidden = false; next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'nearest' });
 }
 
@@ -150,19 +178,17 @@ function answer(button, correct) {
 let opener = null;
 function openLesson(n) {
   if (!isOpen(n)) { notify('Finish the lessons before this one to unlock it.'); return; }
-  lesson = n; practiceReplay = isDone(n); setLevel(levelOf(n)); opener = document.activeElement;
+  lesson = n; practiceReplay = isDone(n); setLevel(levelOf(n)); if (!modal.classList.contains('open')) opener = document.activeElement;
   const saved = draft && draft.lesson === n && draft.practice === practiceReplay ? draft : null;
-  if (saved) ({ quiz, step, score } = saved); else { quiz = pickQuestions(LESSONS[lesson]); step = 0; score = 0; }
+  if (saved) { ({ quiz, step, score } = saved); marks = [...saved.marks]; } else { quiz = pickQuestions(LESSONS[lesson]); step = 0; score = 0; marks = []; }
   if (step >= quiz.length) { finishLesson(); return; } // every question was answered before the page was closed
-  if (saved) notify(`Welcome back! You’re on question ${step + 1} of ${quiz.length}.`);
-  render(); modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
-  document.querySelector('.modal-card').scrollTop = 0; document.querySelector('#closeModal').focus();
+  showView(false); render(); if (saved) document.querySelector('#lessonStep').textContent = `Welcome back! Question ${step + 1} of ${quiz.length}`; document.querySelector('#closeModal').focus({ preventScroll: true });
 }
 const continueCourse = () => openLesson(nextIn(level));
 const openLevel = index => openLesson(nextIn(index));
 function closeLesson() { renderPath(); modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); if (opener && opener.isConnected) opener.focus({ preventScroll: true }); }
 function finishLesson() {
-  const result = `You got ${score} of ${quiz.length}.`, here = levelOf(lesson);
+  const here = levelOf(lesson), item = LESSONS[lesson], text = (selector, value) => { document.querySelector(selector).textContent = value; };
   setDraft(null);
   if (!practiceReplay) {
     progress[here] = Math.max(progress[here], lesson % LESSONS_PER_LEVEL + 1);
@@ -170,16 +196,29 @@ function finishLesson() {
     if (progress[here] === LESSONS_PER_LEVEL) { const later = progress.findIndex((n, i) => i > here && n < LESSONS_PER_LEVEL); if (later > 0) level = later; }
     saveProgress();
   }
-  closeLesson();
-  if (window.touchStreak) touchStreak();
-  if (practiceReplay) notify(`Practice complete! ${result}`);
-  else if (doneCount() === TOTAL) notify(`¡Felicidades! You finished the whole course. ${result}`);
-  else if (progress[here] === LESSONS_PER_LEVEL) notify(`${LEVELS[here].code} complete! ${level !== here ? `Next up: ${LEVELS[level].code}, “${LEVELS[level].name}”. ` : ''}${result}`);
-  else notify(`Lesson complete! ¡Excelente trabajo! ${result}`);
+  const levelDone = !practiceReplay && progress[here] === LESSONS_PER_LEVEL, courseDone = doneCount() === TOTAL, best = bestRun();
+  text('#lessonStep', `${LEVELS[here].code}, lesson ${lesson % LESSONS_PER_LEVEL + 1}`);
+  text('#doneTitle', levelDone ? `¡${LEVELS[here].code} completo!` : score === quiz.length ? '¡Perfecto!' : score >= quiz.length * .7 ? '¡Muy bien!' : '¡Lo hiciste!');
+  text('#doneScore', `${score} of ${quiz.length} right${best > 2 && best < quiz.length ? `, with ${best} in a row` : ''}`);
+  const note = courseDone && !practiceReplay ? 'You finished the whole course. ¡Felicidades!'
+    : levelDone ? `All ${LESSONS_PER_LEVEL} lessons are done.${level !== here ? ` Next up is ${LEVELS[level].code}, “${LEVELS[level].name}”.` : ''}`
+    : practiceReplay ? `You practiced “${item.title}” again.`
+    : `“${item.title}” is done. That’s ${progress[here]} of ${LESSONS_PER_LEVEL} flags up in ${LEVELS[here].code}.`;
+  text('#doneNote', note);
+  // What was missed, with the right answers, to read once more before moving on.
+  const missed = quiz.filter((_, i) => marks[i] === false), list = document.querySelector('#againList'); list.innerHTML = '';
+  missed.forEach(([, question, correct]) => { const row = document.createElement('li'), small = document.createElement('span'); small.textContent = question; row.append(small, correct); list.append(row); });
+  document.querySelector('#again').hidden = !missed.length;
+  const next = document.querySelector('#doneNext'), more = progress[level] < LESSONS_PER_LEVEL;
+  next.textContent = more ? `Next lesson: ${LESSONS[nextIn(level)].title}` : 'Practice this again';
+  next.onclick = () => openLesson(more ? nextIn(level) : lesson);
+  showView(true); drawFlags({ wave: true }); feel.finish(); feel.confetti(levelDone ? 200 : 90);
+  document.querySelector('#doneTitle').focus({ preventScroll: true });
+  if (window.touchStreak) window.touchStreak().then(days => { if (days > 1) text('#doneNote', `${note} You’re on a ${days} day streak.`); });
 }
 document.querySelector('#continueBtn').onclick = continueCourse;
 document.querySelector('#startLesson').onclick = continueCourse;
-document.querySelector('#closeModal').onclick = closeLesson;
+document.querySelector('#closeModal').onclick = document.querySelector('#doneClose').onclick = closeLesson;
 modal.onclick = event => { if (event.target === modal) closeLesson(); };
 document.querySelector('#nextQuestion').onclick = () => { if (++step < quiz.length) { render(); document.querySelector('#answers button').focus({ preventScroll: true }); } else finishLesson(); };
 

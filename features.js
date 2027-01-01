@@ -106,9 +106,9 @@ function renderStreak() {
   $('#streakNote').textContent = S.streak.last === today() ? 'Nice, done for today!' : S.streak.n ? 'Practice today to keep it going!' : 'Practice today to start one!';
 }
 window.touchStreak = async () => {
-  const t = today(); if (S.streak.last === t) return;
+  const t = today(); if (S.streak.last === t) return S.streak.n;
   S.streak.n = (S.streak.last === addDays(-1) ? S.streak.n : 0) + 1; S.streak.last = t;
-  await store.set('streak', S.streak); renderStreak();
+  await store.set('streak', S.streak); renderStreak(); return S.streak.n;
 };
 function header() {
   const h = new Date().getHours();
@@ -148,7 +148,7 @@ function form(eyebrow, prompt, q, extra) {
   return `<div class="quiz-box"><p class="eyebrow">${eyebrow}</p><h3>${prompt}</h3>
   <div class="ans-row"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí…" ${q.done ? 'disabled' : ''}><button class="primary" data-check>Check</button></div>
   <div class="chars">${[...'áéíóúñü¿¡'].map(c => `<button data-ch="${c}">${c}</button>`).join('')}</div>
-  <p class="fb ${q.cls || ''}">${q.msg || extra}</p>${q.done ? '<button class="ghost-btn" data-next>Next →</button>' : ''}</div>`;
+  <p class="fb ${q.cls || ''}">${q.msg || extra}</p>${q.done ? '<button class="primary" data-next>Next word</button>' : ''}</div>`;
 }
 function newTyped() {
   const v = pick(VOCAB), k = pick(['translate', 'plural', 'article']);
@@ -164,6 +164,7 @@ function vReview() {
   return form(`REVIEW · ${due().length} DUE`, `What’s the Spanish for “${v.en}”? <small>(${v.g === 'm' ? 'masculine' : 'feminine'} noun)</small>`, rq, 'Cards come back sooner when you miss them.');
 }
 
+let typedRun = 0; // right answers in a row, for the sound
 function renderLab(focus) {
   document.querySelectorAll('.dialect button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === S.dialect));
   $('#dueCount').textContent = due().length;
@@ -191,15 +192,19 @@ async function check() {
     const c = S.cards[q.v.es]; sm2(c, g.ok ? 5 : g.close ? 3 : 1);
     q.msg += ` You’ll see it again in ${c.interval} day${c.interval > 1 ? 's' : ''}.`; store.set('cards', S.cards);
   }
-  bumpDaily(); window.touchStreak(); renderLab();
+  bumpDaily(); window.touchStreak(); renderLab(); renderGoals(true);
+  typedRun = g.ok ? typedRun + 1 : 0;
+  if (S.daily.n === 10) { feel.finish(); feel.confetti(); notify('¡Meta cumplida! You reached today’s goal of 10 answers.'); }
+  else if (g.ok) feel.right(typedRun); else if (g.close) feel.right(1); else feel.miss();
+  const next = $('[data-next]'); if (next) next.focus({ preventScroll: true }); // so Enter moves on
 }
 
 /* ---------- daily goal ---------- */
 function bumpDaily() { if (S.daily.date !== today()) S.daily = { date: today(), n: 0 }; S.daily.n++; store.set('daily', S.daily); }
-function renderGoals() {
+function renderGoals(fresh) {
   const goal = 10, d = due().length;
   $('#goalText').textContent = `${S.daily.n} of ${goal} answers`;
-  $('#goalBar').style.width = Math.min(100, S.daily.n / goal * 100) + '%';
+  feel.count($('#goalFlags'), Math.min(goal, S.daily.n), goal, { fresh: fresh && S.daily.n <= goal ? S.daily.n - 1 : -1 });
   $('#goalDue').textContent = `${d} card${d === 1 ? '' : 's'}`;
   $('#goalScore').textContent = tScore.n ? `${tScore.ok} of ${tScore.n} correct` : 'No quiz yet';
 }
@@ -831,7 +836,7 @@ $('#labBody').addEventListener('click', e => {
   else if ('check' in t.dataset) check();
   else if ('next' in t.dataset) { if (tab === 'typed') newTyped(); else rq = null; renderLab(true); }
 });
-$('#labBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'ans') check(); });
+$('#labBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'ans') { e.preventDefault(); check(); } });
 // Each practice tool is its own page. pages.js says when one opens.
 document.addEventListener('hola:page', e => {
   stopVoice();
